@@ -57,6 +57,16 @@ body.mir #colL{left:auto;right:3em}
 .wf{margin-top:.9em;font-size:1.7em;font-weight:600}
 .wf .wi{width:1.5em;height:1.5em;margin-right:.5em;display:block}
 .wf .wi svg{width:100%;height:100%}
+#tw{position:fixed;z-index:17;display:none;width:18em;height:18em;pointer-events:none}
+#tw .rg{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;border:.5em dashed rgba(255,255,255,.55);box-sizing:border-box}
+#tw.hold .rg{-webkit-animation:twh 1s linear;animation:twh 1s linear}
+#tw.arm .rg{border:.5em solid #ffd54a;box-shadow:0 0 3em rgba(255,213,74,.6);background:rgba(255,213,74,.10)}
+#tw .nd{position:absolute;left:50%;top:.5em;width:.5em;height:8.5em;margin-left:-.25em;border-radius:.3em;background:#ffd54a;-webkit-transform-origin:50% 8.5em;transform-origin:50% 8.5em;display:none}
+#tw.arm .nd{display:block}
+#tw .ic{position:absolute;left:50%;top:50%;width:5em;height:5em;margin:-2.5em 0 0 -2.5em;color:#fff}
+#tw .ic svg{width:100%;height:100%}
+@-webkit-keyframes twh{from{-webkit-transform:scale(1.25);opacity:.2}to{-webkit-transform:scale(1);opacity:1}}
+@keyframes twh{from{transform:scale(1.25);opacity:.2}to{transform:scale(1);opacity:1}}
 .thb{display:block;position:relative;width:2.9em;height:3.2em;margin:.1em 0 .1em;padding:0;border:0;background:transparent;color:#fff}
 .thb i{position:absolute;left:50%;top:44%;border-radius:50%;background:#fff}
 .thb u{position:absolute;left:50%;bottom:.1em;margin-left:-.55em;width:0;height:0;border-left:.55em solid transparent;border-right:.55em solid transparent;border-top:.5em solid rgba(255,255,255,.6)}
@@ -418,6 +428,7 @@ body.phone #ph{display:block}
 <div class="rl" id="tlL"><div class="tp2" id="tlE">Ancora nulla.</div></div>
 </div>
 
+<div id="tw"><div class="rg"></div><div class="nd" id="twN"></div><div class="ic" id="twI"></div></div>
 <div id="pov"></div>
 <div id="hov"><div id="hp"></div></div>
 <div id="toast"></div>
@@ -1149,7 +1160,7 @@ function shrinkImage(src, max, cb) {
 }
 
 /* ================= STRUMENTI E GESTI ================= */
-var prevTool = 'pen', stagePtr = null, pinchBlock = false;
+var prevTool = 'pen', stagePtr = null, pinchBlock = false, wandBlock = false;
 function setTool(t) {
   if (t !== 'area') cancelArea();
   if (t !== 'shape' && t !== 'area' && t !== 'sel' && t !== 'hand') prevTool = t;
@@ -1175,7 +1186,7 @@ function stageDown(p, e) {
   if (!loaded) return false;
   closeAllPops();
   var wp = toW(p.x, p.y), t = P.tool;
-  if (pinchBlock) return false;
+  if (pinchBlock || wandBlock) return false;
   var z = zz();
   if (P.palm !== false && p.type !== 'pen' && p.type !== 'mouse' && p.cs >= palmMin() && (t === 'pen' || t === 'hi' || t === 'er' || t === 'se')) {
     var pcm = pxCm(), pd = clamp(p.cs * 1.05, 4 * pcm, 24 * pcm), pw = pd / em / z;
@@ -1545,18 +1556,18 @@ function initStage() {
 function initPinch() {
   var tp = {}, n = 0, pz = null;
   function pts() { var a = []; for (var k in tp) if (tp.hasOwnProperty(k)) a.push(tp[k]); return a; }
-  function cancelDrag() {
+  function cancelDrag(force) {
     if (!drag) return true;
     var young = now() - (drag.t0 || 0) < 450;
     if (drag.k === 'pan') { rmCls(stage, 'dragging'); }
-    else if (!young) return false;
+    else if (!young && !force) return false;
     if (drag.k === 'se' && drag.items.length) { var objs = pg().objs; for (var i = drag.items.length - 1; i >= 0; i--) objs.splice(drag.items[i].i, 0, drag.items[i].o); }
     if (drag.k === 'area') { ovl = null; }
-    live = null; drag = null; if (stagePtr) stagePtr.reset(); req(6);
+    live = null; drag = null; if (stagePtr) stagePtr.reset(); req(14);
     return true;
   }
   function start() {
-    if (!zoomMode) return;
+    if (!zoomMode || wN >= 3) return;
     var a = pts(); if (a.length < 2) return;
     if (!cancelDrag()) return;
     var cx = (a[0].x + a[1].x) / 2, cy = (a[0].y + a[1].y) / 2;
@@ -1564,7 +1575,7 @@ function initPinch() {
     pinchBlock = true;
   }
   function move() {
-    if (!pz) return; var a = pts(); if (a.length < 2) return;
+    if (!pz || wN >= 3) return; var a = pts(); if (a.length < 2) return;
     var cx = (a[0].x + a[1].x) / 2, cy = (a[0].y + a[1].y) / 2, dd = dist(a[0].x, a[0].y, a[1].x, a[1].y);
     var z = clamp(pz.z0 * dd / pz.d0, 0.2, 6), v = pg().view;
     v.z = z; v.x = pz.w0.x - pz.cx0 / (em * z); v.y = pz.w0.y - pz.cy0 / (em * z);
@@ -1575,22 +1586,106 @@ function initPinch() {
     if (pz && n < 2) { pz = null; scheduleSave(); }
     if (n <= 0) { n = 0; tp = {}; pinchBlock = false; }
   }
+
+  /* ---- gesto "bacchetta del tempo": 5 dita ferme per 1 s, poi si ruota la mano ---- */
+  var wt = {}, wN = 0, wState = 0, wTimer = null, wTick = null, wAcc = 0, wc0 = null, wFrac = 0, wDir = 0, wLast = 0, WDEAD = 10;
+  function wCnt() { var k, c = 0; for (k in wt) if (wt.hasOwnProperty(k)) c++; return c; }
+  function wCent(usePrev) {
+    var k, c = 0, x = 0, y = 0;
+    for (k in wt) if (wt.hasOwnProperty(k)) { x += usePrev ? wt[k].px : wt[k].x; y += usePrev ? wt[k].py : wt[k].y; c++; }
+    return c ? { x: x / c, y: y / c } : { x: 0, y: 0 };
+  }
+  function wRebase() { var k; for (k in wt) if (wt.hasOwnProperty(k)) { wt[k].px = wt[k].x; wt[k].py = wt[k].y; } }
+  function wUi(show, cls) {
+    var e = $('tw'); if (!e) return;
+    if (!show) { e.style.display = 'none'; rmCls(e, 'hold'); rmCls(e, 'arm'); return; }
+    var c = wCent(false);
+    e.style.display = 'block'; e.style.left = (c.x - 9 * em) + 'px'; e.style.top = (c.y - 9 * em) + 'px';
+    rmCls(e, 'hold'); rmCls(e, 'arm'); addCls(e, cls);
+  }
+  function wNeedle() {
+    var nd = $('twN'); if (!nd) return;
+    var deg = clamp(wAcc * 180 / Math.PI, -150, 150), t = 'rotate(' + deg + 'deg)';
+    nd.style.webkitTransform = t; nd.style.transform = t;
+    var a = Math.abs(deg) >= WDEAD;
+    $('twI').innerHTML = a ? svg(deg < 0 ? 'undo' : 'redo') : '';
+  }
+  function wStop() {
+    clearTimeout(wTimer); clearInterval(wTick); wTimer = null; wTick = null; wState = 0; wAcc = 0; wFrac = 0; wDir = 0; wUi(false);
+  }
+  function wArm() {
+    wTimer = null;
+    if (wN < 4 || wState !== 1) return;
+    var c = wCent(false);
+    if (dist(c.x, c.y, wc0.x, wc0.y) > 4 * em || Math.abs(wAcc) > 0.21) { wState = 0; wUi(false); return; }
+    wState = 2; wAcc = 0; wFrac = 0; wDir = 0; wRebase(); wLast = now();
+    try { if (w.navigator.vibrate) w.navigator.vibrate(40); } catch (e) {}
+    wUi(true, 'arm'); wNeedle();
+    wTick = setInterval(function () {
+      var t = now(), dt = Math.min(0.2, (t - wLast) / 1000); wLast = t;
+      var deg = wAcc * 180 / Math.PI, a = Math.abs(deg), dir = deg < 0 ? -1 : 1;
+      if (a < WDEAD) { wFrac = 0; wDir = 0; return; }
+      if (dir !== wDir) { wDir = dir; wFrac = 1; }
+      wFrac += Math.min(25, 2 + (a - WDEAD) / 5) * dt;
+      while (wFrac >= 1) { wFrac -= 1; if (dir < 0) undo(); else redo(); }
+    }, 50);
+  }
+  function wHold() {
+    clearTimeout(wTimer); wState = 1; wAcc = 0; wc0 = wCent(false); wRebase();
+    wUi(true, 'hold'); wTimer = setTimeout(wArm, 1000);
+  }
+  function wDown(id, x, y) {
+    var k, tn = now(); for (k in wt) if (wt.hasOwnProperty(k) && tn - wt[k].t > 30000) delete wt[k];
+    wt[id] = { x: x, y: y, px: x, py: y, t: tn }; wN = wCnt();
+    if (wN >= 3) {
+      if (!drag || cancelDrag(wN >= 4)) wandBlock = true;
+      if (wN > 5 && wState === 0) return;
+    }
+    if (wN >= 4) { if (wState === 2) { wRebase(); } else wHold(); }
+  }
+  function wMove(id, x, y) {
+    if (!wt[id] || wState === 0) { if (wt[id]) { wt[id].x = x; wt[id].y = y; wt[id].px = x; wt[id].py = y; } return; }
+    wt[id].x = x; wt[id].y = y; wt[id].t = now();
+    var pc = wCent(true), nc = wCent(false), k, s = 0, c = 0, a0, a1, df;
+    for (k in wt) if (wt.hasOwnProperty(k)) {
+      var o = wt[k];
+      if (dist(o.px, o.py, pc.x, pc.y) < 1.2 * em) continue;
+      a0 = Math.atan2(o.py - pc.y, o.px - pc.x); a1 = Math.atan2(o.y - nc.y, o.x - nc.x); df = a1 - a0;
+      while (df > Math.PI) df -= 2 * Math.PI; while (df < -Math.PI) df += 2 * Math.PI;
+      s += df; c++;
+    }
+    wRebase();
+    if (c) { wAcc += s / c; if (wState === 2) wNeedle(); }
+  }
+  function wUp(id) {
+    if (!wt[id]) return; delete wt[id]; wN = wCnt();
+    if (wN === 0) { wStop(); wandBlock = false; return; }
+    wRebase();
+    if (wN < 4 && wState === 1) wStop();
+    else if (wN < 3 && wState === 2) wStop();
+  }
+  function wSync(e) {
+    var seen = {}, i, t;
+    for (i = 0; i < e.touches.length; i++) { t = e.touches[i]; seen[t.identifier] = 1; if (!wt[t.identifier]) wDown(t.identifier, t.clientX, t.clientY); else wMove(t.identifier, t.clientX, t.clientY); }
+    for (var k in wt) if (wt.hasOwnProperty(k) && !seen[k]) wUp(k);
+  }
   if (w.PointerEvent) {
     on(stage, 'pointerdown', function (e) {
       if (e.pointerType !== 'touch') return;
+      wDown(e.pointerId, e.clientX, e.clientY);
       var tn = now(), kk; for (kk in tp) if (tp.hasOwnProperty(kk) && tn - tp[kk].t > 4000) { delete tp[kk]; n--; }
       if (n <= 0) { n = 0; tp = {}; if (!pz) pinchBlock = false; }
       if (!tp[e.pointerId]) n++;
       tp[e.pointerId] = { x: e.clientX, y: e.clientY, t: tn }; if (n === 2) start();
     });
-    on(stage, 'pointermove', function (e) { if (!tp[e.pointerId]) return; tp[e.pointerId] = { x: e.clientX, y: e.clientY, t: now() }; move(); });
-    on(stage, 'pointerup', function (e) { end(e.pointerId); });
-    on(stage, 'pointercancel', function (e) { end(e.pointerId); });
+    on(stage, 'pointermove', function (e) { if (e.pointerType === 'touch') wMove(e.pointerId, e.clientX, e.clientY); if (!tp[e.pointerId]) return; tp[e.pointerId] = { x: e.clientX, y: e.clientY, t: now() }; move(); });
+    on(stage, 'pointerup', function (e) { wUp(e.pointerId); end(e.pointerId); });
+    on(stage, 'pointercancel', function (e) { wUp(e.pointerId); end(e.pointerId); });
   } else {
     var sync = function (e) { tp = {}; n = 0; for (var i = 0; i < e.touches.length; i++) { tp[e.touches[i].identifier] = { x: e.touches[i].clientX, y: e.touches[i].clientY }; n++; } };
-    on(stage, 'touchstart', function (e) { sync(e); if (n === 2 && !pz) start(); });
-    on(stage, 'touchmove', function (e) { sync(e); move(); });
-    var te = function (e) { sync(e); if (pz && n < 2) { pz = null; scheduleSave(); } if (n === 0) pinchBlock = false; };
+    on(stage, 'touchstart', function (e) { wSync(e); sync(e); if (n === 2 && !pz) start(); });
+    on(stage, 'touchmove', function (e) { wSync(e); sync(e); move(); });
+    var te = function (e) { wSync(e); sync(e); if (pz && n < 2) { pz = null; scheduleSave(); } if (n === 0) pinchBlock = false; };
     on(stage, 'touchend', te); on(stage, 'touchcancel', te);
   }
 }
@@ -1884,6 +1979,7 @@ function buildHelp() {
   h += it('folder', 'Lavagne salvate', 'riapri come nuova pagina, ancora modificabile; puoi esportarle su file, importarle o inviarle al telefono come immagine o PDF.');
   h += it('select', 'Seleziona', 'trascina un riquadro (o tocca un oggetto, un\'immagine o un PDF): poi puoi spostarlo, duplicarlo o eliminarlo.');
   h += it('upload', 'Carica', '(in Extra) inserisce un\'immagine o un PDF dal computer.');
+  h += it('undo', 'Bacchetta del tempo', 'appoggia tutte e cinque le dita e tienile ferme per un secondo (compare un anello giallo), poi ruota la mano: in senso antiorario annulla, in senso orario ripete. Più ruoti, più veloce va; se tieni la mano ruotata continua finché non la stacchi.');
   h += it('area', 'Salva lavagna', 'trascina un riquadro sull\'area da salvare e conferma.');
   h += it('shapes', 'Forme', 'rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro), retta, retta dei numeri reali, vettore e piano cartesiano (dall\'origine verso un angolo). Si cancellano anche solo in parte.');
   h += '</div><div class="col"><h2>In alto</h2>';

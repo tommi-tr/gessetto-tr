@@ -62,3 +62,7 @@ Come funziona: i due dispositivi si «presentano» con brevi messaggi su [ntfy.s
 - Extra contiene anche: carica immagine o PDF dal computer, lavagne salvate, salva area.
 - Per aprire i PDF senza internet copia `pdf.min.js` e `pdf.worker.min.js` (pdf.js 3.11.174) accanto a `index.html`: vengono usati al posto del CDN.
 - Impostazioni: nitidezza del tratto (3 livelli) e nome della rete Wi-Fi mostrato nel collegamento telefono.
+
+## Gesto "bacchetta del tempo"
+
+Cinque dita ferme per 1 secondo (compare un anello giallo), poi si ruota la mano: antiorario = Annulla, orario = Ripeti. Più si ruota, più va veloce; tenendo la mano ruotata continua finche si stacca.
