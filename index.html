@@ -255,14 +255,17 @@ body.hid #gTR #bHide,body.hid #gTR #bFull{display:-webkit-box;display:-webkit-fl
 #ph .pi.ok .l span:last-child{color:#6ee08a}
 #ph .pi.err .l span:last-child{color:#ff9b9b}
 body.phone #app,body.view #app{display:none}
-#vw{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#10131b;font-size:16px;-webkit-user-select:none;user-select:none}
-body.view #vw{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column}
-#vw .vh{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:10px 14px;-webkit-flex-shrink:0;flex-shrink:0}
-#vw .vt{margin-left:14px;color:rgba(255,255,255,.65);font-size:14px}
-#vw .vb{margin-left:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:15px;font-family:inherit}
-#vw .st{font-size:14px}
-#vwC{-webkit-box-flex:1;-webkit-flex:1;flex:1;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center;padding:0 8px 8px;touch-action:auto}
-#vwI{max-width:100%;max-height:100%;background:#26323a}
+#vw{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#10131b;font-size:16px;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}
+body.view #vw{display:block}
+body.view{overflow:hidden;touch-action:none}
+#vw .vh{position:absolute;top:6px;right:6px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:3px 4px 3px 10px;border-radius:20px;background:rgba(16,19,27,.55);opacity:.75}
+#vw .vt{margin:0 8px;color:rgba(255,255,255,.7);font-size:12px}
+#vw .vb{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;width:30px;height:30px;margin-left:2px;padding:0;border-radius:50%;background:transparent;border:0;color:#fff;text-decoration:none}
+#vw .vb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#vw .st{padding:0;border:0;background:none;font-size:0;line-height:1}
+#vw .st i{margin:0;width:10px;height:10px}
+#vwC{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;overflow:hidden;touch-action:none}
+#vwI{max-width:100%;max-height:100%;background:#26323a;-webkit-transform-origin:50% 50%;transform-origin:50% 50%;-webkit-user-drag:none}
 body.phone #ph{display:block}
 </style>
 </head>
@@ -507,6 +510,7 @@ var IC = {
   upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/>',
   wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/>',
   refresh: '<path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/>',
+  save: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>',
   bolt: '<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H13z"/>',
   gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><path d="M12 17h.01"/>',
   palm: '<circle cx="12" cy="12" r="10" stroke-dasharray="2.4 2"/><g transform="translate(6.2 6.2) scale(.52)"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v7"/><path d="M14 11V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.4a6 6 0 0 1-4.7-2.3l-3.2-4.2a1.6 1.6 0 0 1 2.5-2L8 15.5"/></g>',
@@ -3119,14 +3123,14 @@ var Share = (function () {
 /* ---------- pagina del tablet / telefono che guarda ---------- */
 var Viewer = (function () {
   var topic, vid = rndId(10), sub = null, lastT = 0, cur = null, got = false, helloT = null;
-  function st(cls, txt) { var e = $('vwS'); if (e) { e.className = 'st ' + cls; e.innerHTML = '<i></i>' + esc(txt); } }
+  function st(cls, txt) { var e = $('vwS'); if (e) { e.className = 'st ' + cls; e.title = txt; e.innerHTML = '<i></i>'; } }
   function hello() { ntfyPost(topic, { f: 'w', k: 'hello', vid: vid }); }
   function show(blob, o) {
     var u = (w.URL || w.webkitURL).createObjectURL(blob), im = $('vwI');
     im.onload = function () { if (cur) { try { (w.URL || w.webkitURL).revokeObjectURL(cur); } catch (e) {} } cur = u; };
     im.src = u; $('vwD').href = u;
     var t = new Date(o.t || now());
-    $('vwT').innerHTML = 'aggiornata alle ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + ':' + pad2(t.getSeconds());
+    $('vwT').innerHTML = pad2(t.getHours()) + ':' + pad2(t.getMinutes());
     got = true; st('ok', 'In diretta');
   }
   function onMsg(o, m) {
@@ -3134,12 +3138,68 @@ var Viewer = (function () {
     if (o.t && o.t < lastT) return; lastT = o.t || lastT;
     ntfyGet(m.attachment.url, function (b) { if (b) show(b, o); });
   }
+
+  /* zoom e spostamento: solo la lavagna, non la pagina */
+  var Z = { s: 1, x: 0, y: 0 }, ptr = {}, g0 = null, lastTap = 0;
+  function zApply() {
+    var c = $('vwC'), im = $('vwI'), cw = c.clientWidth, ch = c.clientHeight, bw = im.offsetWidth * Z.s, bh = im.offsetHeight * Z.s;
+    if (Z.s < 1) Z.s = 1;
+    var mx = Math.max(0, (bw - cw) / 2), my = Math.max(0, (bh - ch) / 2);
+    Z.x = Math.max(-mx, Math.min(mx, Z.x)); Z.y = Math.max(-my, Math.min(my, Z.y));
+    var tr = 'translate(' + Z.x + 'px,' + Z.y + 'px) scale(' + Z.s + ')';
+    im.style.webkitTransform = tr; im.style.transform = tr;
+  }
+  function zAt(cx, cy, ns) {
+    var c = $('vwC'), r = c.getBoundingClientRect(), px = cx - r.left - r.width / 2, py = cy - r.top - r.height / 2;
+    ns = Math.max(1, Math.min(8, ns));
+    Z.x = px - (px - Z.x) * ns / Z.s; Z.y = py - (py - Z.y) * ns / Z.s; Z.s = ns; zApply();
+  }
+  function pts() { var a = [], k; for (k in ptr) a.push(ptr[k]); return a; }
+  function zStart() {
+    var a = pts(); if (a.length >= 2) { g0 = { d: Math.max(10, Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y)), s: Z.s, x: Z.x, y: Z.y, cx: (a[0].x + a[1].x) / 2, cy: (a[0].y + a[1].y) / 2 }; }
+    else if (a.length === 1) g0 = { s: Z.s, x: Z.x, y: Z.y, cx: a[0].x, cy: a[0].y, one: true };
+    else g0 = null;
+  }
+  function zoomInit() {
+    var c = $('vwC');
+    on(c, 'pointerdown', function (e) {
+      ptr[e.pointerId] = { x: e.clientX, y: e.clientY }; try { c.setPointerCapture(e.pointerId); } catch (x) {}
+      var t = now(); if (pts().length === 1) { if (t - lastTap < 350) { if (Z.s > 1.05) { Z.s = 1; Z.x = 0; Z.y = 0; zApply(); } else zAt(e.clientX, e.clientY, 2.5); } lastTap = t; }
+      zStart(); e.preventDefault();
+    });
+    on(c, 'pointermove', function (e) {
+      if (!ptr[e.pointerId]) return; ptr[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var a = pts(); if (!g0) return;
+      if (a.length >= 2 && g0.d) {
+        var dd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), cx = (a[0].x + a[1].x) / 2, cy = (a[0].y + a[1].y) / 2;
+        Z.s = g0.s; Z.x = g0.x + (cx - g0.cx); Z.y = g0.y + (cy - g0.cy);
+        var r = c.getBoundingClientRect(), px = cx - r.left - r.width / 2, py = cy - r.top - r.height / 2, ns = Math.max(1, Math.min(8, g0.s * dd / g0.d));
+        Z.x = px - (px - Z.x) * ns / Z.s; Z.y = py - (py - Z.y) * ns / Z.s; Z.s = ns; zApply();
+      } else if (a.length === 1 && g0.one) { Z.x = g0.x + (a[0].x - g0.cx); Z.y = g0.y + (a[0].y - g0.cy); zApply(); }
+      e.preventDefault();
+    });
+    var up = function (e) { delete ptr[e.pointerId]; zStart(); };
+    on(c, 'pointerup', up); on(c, 'pointercancel', up);
+    on(c, 'wheel', function (e) { e.preventDefault(); zAt(e.clientX, e.clientY, Z.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); });
+    on(w, 'resize', zApply);
+    on($('vwI'), 'load', zApply);
+  }
   function start(r) {
     topic = 'gessetto-' + r + 'v';
     addCls(d.body, 'view');
     var mv = d.querySelector('meta[name=viewport]'); if (mv) mv.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=6,user-scalable=yes');
-    $('vw').innerHTML = '<div class="vh"><span class="st wait" id="vwS"><i></i>Collegamento…</span><span class="vt" id="vwT"></span><span class="f1"></span><a class="vb" id="vwD" download="lavagna.jpg">Salva immagine</a><button class="vb" id="vwF">Schermo intero</button></div><div id="vwC"><img id="vwI" alt=""></div>';
-    on($('vwF'), 'click', function () { var e = d.documentElement; try { (e.requestFullscreen || e.webkitRequestFullscreen || function () {}).call(e); } catch (x) {} });
+    var mv2 = d.querySelector('meta[name=viewport]'); if (mv2) mv2.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no');
+    $('vw').innerHTML = '<div id="vwC"><img id="vwI" alt="" draggable="false"></div><div class="vh"><span class="st wait" id="vwS" title="Collegamento…"><i></i></span><span class="vt" id="vwT"></span><a class="vb" id="vwD" download="lavagna.jpg" aria-label="Salva immagine">' + svg('save') + '</a><button class="vb" id="vwF" aria-label="Schermo intero">' + svg('full') + '</button></div>';
+    var fsEl = function () { return d.fullscreenElement || d.webkitFullscreenElement; };
+    var fsIcon = function () { $('vwF').innerHTML = svg(fsEl() ? 'fullx' : 'full'); };
+    on($('vwF'), 'click', function () {
+      try {
+        if (fsEl()) (d.exitFullscreen || d.webkitExitFullscreen || function () {}).call(d);
+        else { var e = d.documentElement; (e.requestFullscreen || e.webkitRequestFullscreen || function () {}).call(e); }
+      } catch (x) {}
+    });
+    on(d, 'fullscreenchange', fsIcon); on(d, 'webkitfullscreenchange', fsIcon);
+    zoomInit();
     sub = ntfySub(topic, onMsg, function () { hello(); });
     helloT = setInterval(hello, 25000);
     setTimeout(function () { hello(); }, 1500);
