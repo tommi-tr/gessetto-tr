@@ -447,6 +447,7 @@ body.phone #ph{display:block}
 </div>
 </div>
 <div class="wf fx"><span class="wi" data-ic="wifi"></span><span id="tlW"></span></div>
+<div class="fx" style="-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin:.8em 0 0"><button class="b" id="bRel" data-ic="wifi" aria-label="Invia sempre via internet"></button><span class="tp2" style="margin:0 0 0 .8em;max-width:52em" id="tRel"></span></div>
 <p class="tp2" style="margin:.8em 0 0">Servono internet su lavagna e dispositivi, ma non la stessa rete: va bene anche con la lavagna collegata via cavo.</p>
 <div class="hr" style="margin:1.4em 0 1em"></div>
 <p class="ttl" style="font-size:1.3em;margin-bottom:.8em">Ricevuti</p>
@@ -635,7 +636,7 @@ var G = 5; /* lato del quadretto in em */
 var P = LS.get('prefs', null) || {};
 function dflt(k, v) { if (P[k] === undefined || P[k] === null) P[k] = v; }
 dflt('tool', 'pen'); dflt('pen', { c: '#ffffff', l: 3 }); dflt('hi', { c: '#facc15', l: 4 }); dflt('er', { l: 4 });
-dflt('custom', '#2fb3e8'); dflt('bg', '#26323a'); dflt('grid', 'auto'); dflt('pat', 'grid'); dflt('gl', 2); dflt('mir', false); dflt('shape', 'rect'); dflt('palm', true); dflt('qual', 1); dflt('ll', false); dflt('dbg', false); dflt('wifi', ''); dflt('diag', 2);
+dflt('custom', '#2fb3e8'); dflt('bg', '#26323a'); dflt('grid', 'auto'); dflt('pat', 'grid'); dflt('gl', 2); dflt('mir', false); dflt('shape', 'rect'); dflt('palm', true); dflt('qual', 1); dflt('ll', false); dflt('relay', false); dflt('dbg', false); dflt('wifi', ''); dflt('diag', 2);
 if (P.tool === 'shape' || P.tool === 'area' || P.tool === 'sel' || P.tool === 'hand') P.tool = 'pen';
 function savePrefs() { LS.set('prefs', P); }
 
@@ -1972,6 +1973,7 @@ function updSettings() {
   tglCls($('bPalm'), 'on', P.palm !== false);
   if (dsl) dsl.upd();
   if (qsl) qsl.upd();
+  tglCls($('bRel'), 'on', !!P.relay); if ($('tRel')) $('tRel').textContent = P.relay ? 'Invio sempre via internet (subito, più lento; max 15 MB a file). Tocca per tornare al collegamento diretto.' : 'Invio automatico: prima in rete locale, via internet dopo circa 15 secondi. Tocca per inviare sempre via internet.';
   tglCls($('bLL'), 'on', !!P.ll); tglCls($('bDbg'), 'on', !!P.dbg);
   if ($('wfIn') && $('wfIn') !== d.activeElement) $('wfIn').value = P.wifi || '';
   $('dTxt').innerHTML = DIAGS[P.diag === undefined ? 2 : P.diag] + '\u2033';
@@ -1990,6 +1992,7 @@ function initSettings() {
   gsl = hSlider($('gsl'), 10, function (i) { return 0.15 + i * 0.1; }, function () { return P.gl; }, function (l) { if (P.gl !== l) { P.gl = l; savePrefs(); req(1); } });
   qsl = hSlider($('qsl'), 3, function (i) { return 0.5 + i * 0.3; }, function () { return P.qual === undefined ? 1 : P.qual; }, function (l) { if (P.qual !== l) { P.qual = l; savePrefs(); resize(); updSettings(); } });
   on($('wfIn'), 'input', function () { P.wifi = $('wfIn').value; savePrefs(); Tel.wifi(); });
+  tap($('bRel'), function () { P.relay = !P.relay; savePrefs(); updSettings(); toast(P.relay ? 'Invio sempre via internet. Inquadra di nuovo il codice sul telefono.' : 'Invio automatico. Inquadra di nuovo il codice sul telefono.', 3500); });
   tap($('bLL'), function () { P.ll = !P.ll; savePrefs(); saveNow(); toast(P.ll ? 'Bassa latenza attiva: riavvio della pagina…' : 'Bassa latenza spenta: riavvio della pagina…', 1500); setTimeout(function () { location.reload(); }, 700); });
   tap($('bDbg'), function () { P.dbg = !P.dbg; savePrefs(); updSettings(); perfShow(); if (P.dbg) { var e = $('dbg'); e.innerHTML = 'scrivi qualcosa: compaiono le misure'; e.style.display = 'block'; } });
   tap($('bPalm'), function () { P.palm = P.palm === false; savePrefs(); updSettings(); });
@@ -2759,7 +2762,7 @@ var Tel = (function () {
     if (sid === o.sid && connected()) { ntfyPost(topic, { f: 'b', k: relay ? 'relay' : 'ok', sid: sid }); return; }
     if (sid === o.sid && pc) return;
     reset(); sid = o.sid; setSt('wait', 'Collegamento in corso…');
-    if (!w.RTCPeerConnection || o.rtc === false) { useRelay(); return; }
+    if (!w.RTCPeerConnection || o.rtc === false || P.relay) { useRelay(); return; }
     try {
       pc = new w.RTCPeerConnection(RTC_CFG);
       dc = pc.createDataChannel('g', { ordered: true }); dc.binaryType = 'arraybuffer';
@@ -2828,7 +2831,7 @@ var Tel = (function () {
     var wt = $('wTel'), ar = $('bExtra').getBoundingClientRect();
     if (wt.style.display !== 'block') wt._placed = false;
     wifiTxt();
-    Share.open();
+    Share.open(); updSettings();
     showWin(wt, P.mir ? ar.right - 48 * em : ar.left, ar.bottom + em);
   }
   function sendFile(blob, name) {
