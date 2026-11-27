@@ -66,3 +66,9 @@ Come funziona: i due dispositivi si «presentano» con brevi messaggi su [ntfy.s
 ## Gesto "bacchetta del tempo"
 
 Cinque dita ferme per 1 secondo (compare un anello giallo), poi si ruota la mano: antiorario = Annulla, orario = Ripeti. Più si ruota, più va veloce; tenendo la mano ruotata continua finche si stacca.
+
+## Aggiornamento 27/11
+
+- **Condividi con il tablet**: in *Extra → Collega telefono* c'è un secondo QR. Il tablet lo inquadra e vede la lavagna (immagine che si aggiorna da sola ogni pochi secondi, solo se qualcuno sta guardando). Servono solo internet su lavagna e tablet, non la stessa rete.
+- **Installabile e offline**: aprendo l'indirizzo Vercel una volta, il browser può installarlo come app a schermo intero; poi funziona anche senza internet (manifest, `sw.js`, icone).
+- **Scrittura**: nelle impostazioni, *bassa latenza* (prova, ricarica la pagina) e *misure di fluidità* (mostra Hz del tocco, tempi di gestione e frame). Se la scrittura risulta lenta per due tratti di fila, la nitidezza scende da sola.

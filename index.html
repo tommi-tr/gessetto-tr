@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10131b">
+<meta name="theme-color" content="#26323a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gessetto</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2326323a'/%3E%3Cpath d='M6 17l9-9 2.5 2.5-9 9H6z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -67,6 +71,7 @@ body.mir #colL{left:auto;right:3em}
 #tw .ic svg{width:100%;height:100%}
 @-webkit-keyframes twh{from{-webkit-transform:scale(1.25);opacity:.2}to{-webkit-transform:scale(1);opacity:1}}
 @keyframes twh{from{transform:scale(1.25);opacity:.2}to{transform:scale(1);opacity:1}}
+#dbg{position:fixed;z-index:30;display:none;left:50%;top:1em;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(0,0,0,.78);color:#8f8;font:1.5em/1.3 monospace;padding:.5em 1em;border-radius:.8em;pointer-events:none;white-space:nowrap}
 .thb{display:block;position:relative;width:2.9em;height:3.2em;margin:.1em 0 .1em;padding:0;border:0;background:transparent;color:#fff}
 .thb i{position:absolute;left:50%;top:44%;border-radius:50%;background:#fff}
 .thb u{position:absolute;left:50%;bottom:.1em;margin-left:-.55em;width:0;height:0;border-left:.55em solid transparent;border-right:.55em solid transparent;border-top:.5em solid rgba(255,255,255,.6)}
@@ -163,9 +168,11 @@ body.hid #gTR #bHide,body.hid #gTR #bFull{display:-webkit-box;display:-webkit-fl
 #wSci .c4{-webkit-box-flex:4;-webkit-flex:4;flex:4}
 .dg{height:3.4em;padding:0 1em;width:auto}
 .dg span{font-size:1.5em;letter-spacing:.06em}
-#wTel{width:48em}
-.qrb{background:#fff;padding:1.2em;border-radius:1em;-webkit-flex-shrink:0;flex-shrink:0;margin-right:1.8em}
-.qrb canvas{display:block;width:18em;height:18em}
+#wTel{width:66em}
+.colq{padding:0 1.2em}
+.ttl2{font-size:1.5em;font-weight:600;margin:0 0 .8em;color:#fff}
+.qrb{background:#fff;padding:1em;border-radius:1em;display:inline-block;margin:0 0 1em}
+.qrb canvas{display:block;width:16em;height:16em}
 .tp{font-size:1.8em;line-height:1.35;margin:0 0 .7em;color:rgba(255,255,255,.92)}
 .tp2{font-size:1.5em;line-height:1.4;margin:0 0 1em;color:rgba(255,255,255,.65)}
 .st{display:inline-block;white-space:nowrap;padding:.5em .9em;border-radius:2em;background:rgba(255,255,255,.08);border:.1em solid rgba(255,255,255,.35);font-size:1.5em}
@@ -247,7 +254,15 @@ body.hid #gTR #bHide,body.hid #gTR #bFull{display:-webkit-box;display:-webkit-fl
 #ph .pi .pb i{display:block;height:100%;width:0;background:#fff}
 #ph .pi.ok .l span:last-child{color:#6ee08a}
 #ph .pi.err .l span:last-child{color:#ff9b9b}
-body.phone #app{display:none}
+body.phone #app,body.view #app{display:none}
+#vw{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:#10131b;font-size:16px;-webkit-user-select:none;user-select:none}
+body.view #vw{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column}
+#vw .vh{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:10px 14px;-webkit-flex-shrink:0;flex-shrink:0}
+#vw .vt{margin-left:14px;color:rgba(255,255,255,.65);font-size:14px}
+#vw .vb{margin-left:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:15px;font-family:inherit}
+#vw .st{font-size:14px}
+#vwC{-webkit-box-flex:1;-webkit-flex:1;flex:1;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center;padding:0 8px 8px;touch-action:auto}
+#vwI{max-width:100%;max-height:100%;background:#26323a}
 body.phone #ph{display:block}
 </style>
 </head>
@@ -358,6 +373,9 @@ body.phone #ph{display:block}
 <p class="sub">Nitidezza del tratto (più alta = più pesante)</p>
 <div class="hsl" id="qsl"><div class="tr"></div></div>
 <div class="gap"></div>
+<p class="sub">Scrittura a bassa latenza (prova) · misure di fluidità</p>
+<div class="row"><button class="b" id="bLL" data-ic="bolt" aria-label="Bassa latenza"></button><button class="b" id="bDbg" data-ic="gauge" aria-label="Mostra le misure di fluidità"></button></div>
+<div class="gap"></div>
 <p class="sub">Rete Wi‑Fi della lavagna (mostrata nel collegamento telefono)</p>
 <input type="text" id="wfIn" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nome della rete">
 <div class="gap"></div>
@@ -415,14 +433,21 @@ body.phone #ph{display:block}
 <div class="win" id="wTel">
 <div class="whd" id="wTelH"><span class="grip" data-ic="grip"></span><p class="ttl f1">Collega telefono</p><button class="b" id="tlX" data-ic="close" aria-label="Chiudi"></button></div>
 <div class="fx" style="-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start">
+<div class="f1 colq">
+<p class="ttl2">Telefono: invia foto e file</p>
 <div class="qrb"><canvas id="qr" width="200" height="200"></canvas></div>
-<div class="f1">
-<p class="tp">Inquadra il codice con la fotocamera del telefono.</p>
-<p class="tp2">Lavagna e telefono sulla stessa rete Wi‑Fi, con internet attivo per stabilire il collegamento.</p>
-<div class="wf fx"><span class="wi" data-ic="wifi"></span><span id="tlW"></span></div>
+<p class="tp">Inquadra con la fotocamera del telefono.</p>
 <span class="st wait" id="tlS"><i></i><span>In attesa del telefono…</span></span>
 </div>
+<div class="f1 colq">
+<p class="ttl2">Tablet: guarda la lavagna</p>
+<div class="qrb"><canvas id="qr2" width="200" height="200"></canvas></div>
+<p class="tp">Inquadra con il tablet: vede la lavagna, si aggiorna ogni pochi secondi.</p>
+<div class="fx" style="-webkit-box-align:center;-webkit-align-items:center;align-items:center"><span class="st wait" id="shS"><i></i><span>In attesa di un tablet…</span></span><button class="b" id="shNew" data-ic="refresh" aria-label="Nuovo codice di condivisione" style="margin-left:1em"></button></div>
 </div>
+</div>
+<div class="wf fx"><span class="wi" data-ic="wifi"></span><span id="tlW"></span></div>
+<p class="tp2" style="margin:.8em 0 0">Servono internet su lavagna e dispositivi, ma non la stessa rete: va bene anche con la lavagna collegata via cavo.</p>
 <div class="hr" style="margin:1.4em 0 1em"></div>
 <p class="ttl" style="font-size:1.3em;margin-bottom:.8em">Ricevuti</p>
 <div class="rl" id="tlL"><div class="tp2" id="tlE">Ancora nulla.</div></div>
@@ -431,10 +456,12 @@ body.phone #ph{display:block}
 <div id="tw"><div class="rg"></div><div class="nd" id="twN"></div><div class="ic" id="twI"></div></div>
 <div id="pov"></div>
 <div id="hov"><div id="hp"></div></div>
+<div id="dbg"></div>
 <div id="toast"></div>
 </div>
 
 <div id="ph"></div>
+<div id="vw"></div>
 <script>
 (function () {
 'use strict';
@@ -478,6 +505,9 @@ var IC = {
   copy: '<rect x="9" y="9" width="11.5" height="11.5" rx="2"/><path d="M15.5 9V6.5a2 2 0 0 0-2-2H6.5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2H9"/>',
   upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/>',
   wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/>',
+  refresh: '<path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/>',
+  bolt: '<path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H13z"/>',
+  gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><path d="M12 17h.01"/>',
   palm: '<circle cx="12" cy="12" r="10" stroke-dasharray="2.4 2"/><g transform="translate(6.2 6.2) scale(.52)"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v7"/><path d="M14 11V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.4a6 6 0 0 1-4.7-2.3l-3.2-4.2a1.6 1.6 0 0 1 2.5-2L8 15.5"/></g>',
   full: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   fullx: '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',
@@ -605,7 +635,7 @@ var G = 5; /* lato del quadretto in em */
 var P = LS.get('prefs', null) || {};
 function dflt(k, v) { if (P[k] === undefined || P[k] === null) P[k] = v; }
 dflt('tool', 'pen'); dflt('pen', { c: '#ffffff', l: 3 }); dflt('hi', { c: '#facc15', l: 4 }); dflt('er', { l: 4 });
-dflt('custom', '#2fb3e8'); dflt('bg', '#26323a'); dflt('grid', 'auto'); dflt('pat', 'grid'); dflt('gl', 2); dflt('mir', false); dflt('shape', 'rect'); dflt('palm', true); dflt('qual', 1); dflt('wifi', ''); dflt('diag', 2);
+dflt('custom', '#2fb3e8'); dflt('bg', '#26323a'); dflt('grid', 'auto'); dflt('pat', 'grid'); dflt('gl', 2); dflt('mir', false); dflt('shape', 'rect'); dflt('palm', true); dflt('qual', 1); dflt('ll', false); dflt('dbg', false); dflt('wifi', ''); dflt('diag', 2);
 if (P.tool === 'shape' || P.tool === 'area' || P.tool === 'sel' || P.tool === 'hand') P.tool = 'pen';
 function savePrefs() { LS.set('prefs', P); }
 
@@ -650,9 +680,9 @@ function bindPtr(el, h) {
       try { el.setPointerCapture(e.pointerId); } catch (x) {}
       e.preventDefault(); e.stopPropagation();
     });
-    on(el, 'pointermove', function (e) {
-      if (act === null) { if (h.hover) h.hover(P_(e), e); return; }
-      if (e.pointerId !== act) return;
+    var useRaw = !!(h.raw && h.raw() && ('onpointerrawupdate' in w));
+    var mv = function (e) {
+      if (act === null || e.pointerId !== act) return;
       var list = null;
       try { list = e.getCoalescedEvents ? e.getCoalescedEvents() : null; } catch (x) { list = null; }
       if (!list || !list.length) list = [e];
@@ -660,7 +690,12 @@ function bindPtr(el, h) {
       for (var i = 0; i < list.length; i++) arr.push(P_(list[i], e.pointerType));
       if (h.move) h.move(arr, e);
       e.preventDefault();
+    };
+    on(el, 'pointermove', function (e) {
+      if (act === null) { if (h.hover) h.hover(P_(e), e); return; }
+      if (!useRaw) mv(e);
     });
+    if (useRaw) on(el, 'pointerrawupdate', mv);
     var end = function (e) { if (e.pointerId !== act) return; act = null; if (h.up) h.up(P_(e), e, e.type === 'pointercancel'); };
     on(el, 'pointerup', end); on(el, 'pointercancel', end);
     on(el, 'lostpointercapture', function (e) { if (e.pointerId === act) end(e); });
@@ -970,7 +1005,8 @@ function hits(o, ax, ay, bx, by, tol) {
 
 /* ---- disegno a schermo ---- */
 var need = 0, rafOn = false;
-function req(f) { need |= f; if (!rafOn) { rafOn = true; raf(frame); } }
+var shareDirtyT = 0;
+function req(f) { need |= f; if (f & 11) shareDirtyT = now(); if (!rafOn) { rafOn = true; raf(frame); } }
 function frame() { rafOn = false; var f = need; need = 0; if (f & 1) renderGrid(); if (f & 2) renderMain(); if (f & 4) renderOv(); if (f & 10) renderHi(); }
 function viewRect() { var v = pg().view, s = sc(); return { x: v.x, y: v.y, w: SW / s, h: SH / s }; }
 function renderGrid() {
@@ -1023,27 +1059,30 @@ function renderMain() {
 function renderHi() {
   var c = xh;
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, ch.width, ch.height);
-  if (live && live.t === 'h') { setT(c); drawObj(c, live); }
+  var on_ = !!(live && live.t === 'h');
+  if (on_) { setT(c); drawObj(c, live); }
+  ch.style.display = on_ ? 'block' : 'none';
 }
 function renderOv() {
   var c = xo;
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, co.width, co.height);
   setT(c);
-  if (drag && drag.k === 'shape' && drag.prev) drawObj(c, drag.prev);
-  if (drag && drag.k === 'shape' && drag.prevTx) each(drag.prevTx, function (t) { drawObj(c, t); });
+  var any = false;
+  if (drag && drag.k === 'shape' && drag.prev) { drawObj(c, drag.prev); any = true; }
+  if (drag && drag.k === 'shape' && drag.prevTx) { each(drag.prevTx, function (t) { drawObj(c, t); }); any = true; }
   if (drag && drag.k === 'se' && drag.trail.length >= 2) {
-    c.save(); c.strokeStyle = 'rgba(255,125,125,.8)'; c.lineWidth = 0.35; c.lineCap = 'round'; c.lineJoin = 'round';
+    any = true; c.save(); c.strokeStyle = 'rgba(255,125,125,.8)'; c.lineWidth = 0.35; c.lineCap = 'round'; c.lineJoin = 'round';
     smoothPath(c, drag.trail, 2); c.stroke(); c.restore();
   }
   if (ovl && ovl.area) {
-    var r = ovl.area; c.save(); c.fillStyle = 'rgba(120,180,255,.12)'; c.fillRect(r.x, r.y, r.w, r.h);
+    var r = ovl.area; any = true; c.save(); c.fillStyle = 'rgba(120,180,255,.12)'; c.fillRect(r.x, r.y, r.w, r.h);
     c.setTransform(1, 0, 0, 1, 0, 0); var s = toS(r.x, r.y);
     c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = Math.max(2, em * 0.25) * dpr;
     if (c.setLineDash) c.setLineDash([em * dpr, em * 0.7 * dpr]);
     c.strokeRect(s.x * dpr, s.y * dpr, r.w * sc() * dpr, r.h * sc() * dpr); c.restore();
   }
   if (sel && (sel.objs.length || sel.rect) && P.tool === 'sel') {
-    var sb = selBox(); c.save(); c.fillStyle = 'rgba(120,180,255,.10)'; c.fillRect(sb.x, sb.y, sb.w, sb.h);
+    var sb = selBox(); any = true; c.save(); c.fillStyle = 'rgba(120,180,255,.10)'; c.fillRect(sb.x, sb.y, sb.w, sb.h);
     c.setTransform(1, 0, 0, 1, 0, 0); var ss = toS(sb.x, sb.y);
     c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = Math.max(2, em * 0.22) * dpr;
     if (c.setLineDash) c.setLineDash([em * dpr, em * 0.6 * dpr]);
@@ -1052,7 +1091,7 @@ function renderOv() {
   var cp = (drag && drag.cursor) || hoverPt;
   var palmOn = drag && drag.palm;
   if (cp && (P.tool === 'er' || P.tool === 'se' || palmOn)) {
-    c.setTransform(1, 0, 0, 1, 0, 0);
+    any = true; c.setTransform(1, 0, 0, 1, 0, 0);
     var rad = P.tool === 'er' ? ER_W[P.er.l] * em * dpr / 2 : 0.9 * em * dpr;
     if (palmOn) rad = 0;
     if (drag && drag.k === 'er' && live) rad = live.w * sc() * dpr / 2;
@@ -1061,7 +1100,9 @@ function renderOv() {
     c.lineWidth = 1.5 * dpr; c.strokeStyle = 'rgba(255,255,255,.95)'; c.stroke();
     c.lineWidth = 1 * dpr; c.strokeStyle = 'rgba(0,0,0,.6)'; c.beginPath(); c.arc(cp.x * dpr, cp.y * dpr, Math.max(rad, 3) + 1.5 * dpr, 0, Math.PI * 2); c.stroke();
   }
+  co.style.display = any ? 'block' : 'none';
 }
+
 
 /* ---- scala (1em = 1% dell'altezza) e ridimensionamento ---- */
 var QUAL = [2600000, 4200000, 8300000];
@@ -1112,7 +1153,7 @@ function serialize() {
   return stringify(out);
 }
 function saveNow() { clearTimeout(saveT); saveT = null; if (!loaded) return; Store.set('session', serialize(), function (ok) { if (!ok) toast('Spazio di archiviazione pieno: alcune modifiche potrebbero non essere salvate.', 4000); }); }
-function scheduleSave() { clearTimeout(saveT); saveT = setTimeout(function () { if (drag) { scheduleSave(); return; } saveNow(); }, 2500); }
+function scheduleSave() { shareDirtyT = now(); clearTimeout(saveT); saveT = setTimeout(function () { if (drag) { scheduleSave(); return; } saveNow(); }, 2500); }
 function loadSession(cb) {
   Store.get('session', function (s) {
     var ok = false;
@@ -1160,6 +1201,47 @@ function shrinkImage(src, max, cb) {
 }
 
 /* ================= STRUMENTI E GESTI ================= */
+/* misure di fluidita' durante la scrittura + riduzione automatica della nitidezza se il disegno e' lento */
+var pnow = (w.performance && w.performance.now) ? function () { return w.performance.now(); } : now;
+var Perf = { on: false, t0: 0, frames: [], last: 0, events: 0, calls: 0, hMs: 0, hMax: 0, strikes: 0, lowT: 0, shown: 0, msg: '' };
+function perfFrame() {
+  if (!Perf.on) return;
+  var t = pnow(); if (Perf.last) Perf.frames.push(t - Perf.last); Perf.last = t;
+  if (P.dbg && t - Perf.shown > 400) { Perf.shown = t; perfShow(false); }
+  raf(perfFrame);
+}
+function perfStart() { Perf.on = true; Perf.t0 = pnow(); Perf.frames = []; Perf.last = 0; Perf.events = 0; Perf.calls = 0; Perf.hMs = 0; Perf.hMax = 0; raf(perfFrame); }
+function perfStat() {
+  var f = Perf.frames.slice().sort(function (a, b) { return a - b; }), n = f.length, dur = Math.max(1, pnow() - Perf.t0), slow = 0, i;
+  for (i = 0; i < n; i++) if (f[i] > 26) slow++;
+  return { dur: dur, n: n, med: n ? f[n >> 1] : 0, max: n ? f[n - 1] : 0, slow: n ? slow / n : 0, hz: Perf.events * 1000 / dur, hAvg: Perf.calls ? Perf.hMs / Perf.calls : 0 };
+}
+function perfShow() {
+  var e = $('dbg'); if (!e) return;
+  if (!P.dbg) { e.style.display = 'none'; return; }
+  var s = perfStat();
+  Perf.msg = 'tocco ' + Math.round(s.hz) + ' Hz · gestione ' + s.hAvg.toFixed(1) + ' ms (max ' + Perf.hMax.toFixed(0) + ') · frame ' + s.med.toFixed(0) + ' ms (max ' + s.max.toFixed(0) + ', lenti ' + Math.round(s.slow * 100) + '%) · ' + SW + '×' + SH + ' dpr ' + dpr.toFixed(2) + (P.ll ? ' · bassa latenza' : '');
+  e.innerHTML = Perf.msg; e.style.display = 'block';
+}
+function perfEnd() {
+  Perf.on = false;
+  var s = perfStat(); if (P.dbg) perfShow();
+  if (s.dur < 800 || s.n < 12) return;
+  if (s.slow > 0.3) Perf.strikes++; else Perf.strikes = 0;
+  if (Perf.strikes >= 2 && P.qual > 0 && now() - Perf.lowT > 20000) {
+    Perf.strikes = 0; Perf.lowT = now(); P.qual--; savePrefs(); resize(); updSettings();
+    toast('Per scrivere più fluido ho abbassato la nitidezza.', 3500);
+  }
+}
+function stageDown(p, e) { var r = stageDown0(p, e); if (r !== false && drag && (drag.k === 'pen' || drag.k === 'hi' || drag.k === 'er')) perfStart(); return r; }
+function stageMove(list) {
+  if (!Perf.on) { stageMove0(list); return; }
+  var t = pnow(); Perf.calls++; Perf.events += list.length;
+  stageMove0(list);
+  var dt = pnow() - t; Perf.hMs += dt; if (dt > Perf.hMax) Perf.hMax = dt;
+}
+function stageUp(p, e, c) { stageUp0(p, e, c); if (Perf.on) perfEnd(); }
+
 var prevTool = 'pen', stagePtr = null, pinchBlock = false, wandBlock = false;
 function setTool(t) {
   if (t !== 'area') cancelArea();
@@ -1182,7 +1264,7 @@ function sliderKey() { return P.tool === 'hi' ? 'hi' : (P.tool === 'er' ? 'er' :
 var DIAGS = [55, 65, 75, 86, 98];
 function pxCm() { return Math.sqrt(SW * SW + SH * SH) / (DIAGS[P.diag === undefined ? 2 : P.diag] * 2.54); }
 function palmMin() { return Math.max(2.8 * pxCm(), 24); }
-function stageDown(p, e) {
+function stageDown0(p, e) {
   if (!loaded) return false;
   closeAllPops();
   var wp = toW(p.x, p.y), t = P.tool;
@@ -1216,7 +1298,7 @@ function stageDown(p, e) {
   if (t === 'area') { hideABar(); drag = { k: 'area', a: wp, t0: now() }; ovl = { area: { x: wp.x, y: wp.y, w: 0, h: 0 } }; req(4); return; }
   return false;
 }
-function stageMove(list) {
+function stageMove0(list) {
   if (!drag) return;
   var i, p, wp, last = list[list.length - 1];
   if (drag.k === 'pan') {
@@ -1276,7 +1358,7 @@ function stageMove(list) {
     req(4); return;
   }
 }
-function stageUp(p, e, cancel) {
+function stageUp0(p, e, cancel) {
   if (!drag) return;
   var k = drag.k, o;
   if (k === 'pan') { rmCls(stage, 'dragging'); scheduleSave(); }
@@ -1532,9 +1614,9 @@ function initPlace() {
 
 function initStage() {
   stage = $('stage'); cg = $('cg'); ch = $('ch'); cm = $('cm'); co = $('co');
-  xg = cg.getContext('2d'); xh = ch.getContext('2d'); xm = cm.getContext('2d'); xo = co.getContext('2d');
+  xg = cg.getContext('2d'); xh = ch.getContext('2d'); xm = P.ll ? cm.getContext('2d', { desynchronized: true }) : cm.getContext('2d'); xo = co.getContext('2d');
   stagePtr = bindPtr(stage, {
-    down: stageDown, move: stageMove, up: stageUp,
+    down: stageDown, move: stageMove, up: stageUp, raw: function () { return !!P.ll; },
     hover: function (p) { if (P.tool === 'er' || P.tool === 'se') { hoverPt = { x: p.x, y: p.y }; req(4); } },
     leave: function () { if (hoverPt) { hoverPt = null; req(4); } }
   });
@@ -1890,6 +1972,7 @@ function updSettings() {
   tglCls($('bPalm'), 'on', P.palm !== false);
   if (dsl) dsl.upd();
   if (qsl) qsl.upd();
+  tglCls($('bLL'), 'on', !!P.ll); tglCls($('bDbg'), 'on', !!P.dbg);
   if ($('wfIn') && $('wfIn') !== d.activeElement) $('wfIn').value = P.wifi || '';
   $('dTxt').innerHTML = DIAGS[P.diag === undefined ? 2 : P.diag] + '\u2033';
 }
@@ -1907,6 +1990,8 @@ function initSettings() {
   gsl = hSlider($('gsl'), 10, function (i) { return 0.15 + i * 0.1; }, function () { return P.gl; }, function (l) { if (P.gl !== l) { P.gl = l; savePrefs(); req(1); } });
   qsl = hSlider($('qsl'), 3, function (i) { return 0.5 + i * 0.3; }, function () { return P.qual === undefined ? 1 : P.qual; }, function (l) { if (P.qual !== l) { P.qual = l; savePrefs(); resize(); updSettings(); } });
   on($('wfIn'), 'input', function () { P.wifi = $('wfIn').value; savePrefs(); Tel.wifi(); });
+  tap($('bLL'), function () { P.ll = !P.ll; savePrefs(); saveNow(); toast(P.ll ? 'Bassa latenza attiva: riavvio della pagina…' : 'Bassa latenza spenta: riavvio della pagina…', 1500); setTimeout(function () { location.reload(); }, 700); });
+  tap($('bDbg'), function () { P.dbg = !P.dbg; savePrefs(); updSettings(); perfShow(); if (P.dbg) { var e = $('dbg'); e.innerHTML = 'scrivi qualcosa: compaiono le misure'; e.style.display = 'block'; } });
   tap($('bPalm'), function () { P.palm = P.palm === false; savePrefs(); updSettings(); });
   dsl = hSlider($('dsl'), 5, function () { return 0.9; }, function () { return P.diag === undefined ? 2 : P.diag; }, function (l) { if (P.diag !== l) { P.diag = l; savePrefs(); updSettings(); } });
   tap($('bClr'), function () {
@@ -2743,6 +2828,7 @@ var Tel = (function () {
     var wt = $('wTel'), ar = $('bExtra').getBoundingClientRect();
     if (wt.style.display !== 'block') wt._placed = false;
     wifiTxt();
+    Share.open();
     showWin(wt, P.mir ? ar.right - 48 * em : ar.left, ar.bottom + em);
   }
   function sendFile(blob, name) {
@@ -2754,7 +2840,7 @@ var Tel = (function () {
     else ntfyUpload(topic, blob, name, { f: 'b', k: 'file', sid: sid, name: name, type: blob.type }, null, done);
   }
   function init() {
-    makeDraggable($('wTel'), $('wTelH'));
+    makeDraggable($('wTel'), $('wTelH')); Share.init();
     tap($('tlX'), function () { $('wTel').style.display = 'none'; });
   }
   return { open: open, init: init, connected: connected, sendFile: sendFile, wifi: wifiTxt };
@@ -2966,6 +3052,99 @@ var Upload = (function () {
   return { files: function (list) { for (var i = 0; i < list.length; i++) queue.push(list[i]); pump(); } };
 })();
 
+/* ================= CONDIVISIONE DELLO SCHERMO (sola visione) =================
+   La lavagna pubblica, quando cambia, un'istantanea JPEG come allegato temporaneo di ntfy.sh;
+   chi ha aperto il codice QR la scarica. Basta che entrambi abbiano internet: non serve la stessa
+   rete e la lavagna puo' essere cablata. Le istantanee partono solo se c'e' almeno uno spettatore. */
+var Share = (function () {
+  var room = null, topic = null, sub = null, viewers = {}, lastSend = 0, lastSnapT = 0, seq = 0, timer = null, sending = false, backoff = 5000, force = false, fails = 0;
+  function base() {
+    var b = SITE_URL;
+    if (/^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) b = location.href.split('#')[0].split('?')[0];
+    return b;
+  }
+  function count() { var k, c = 0, tn = now(); for (k in viewers) if (viewers.hasOwnProperty(k) && tn - viewers[k] < 75000) c++; return c; }
+  function ui() {
+    var e = $('shS'); if (!e) return;
+    var n = count();
+    e.className = 'st ' + (n ? 'ok' : 'wait');
+    e.innerHTML = '<i></i><span>' + (n ? (n === 1 ? '1 tablet sta guardando' : n + ' dispositivi stanno guardando') : 'In attesa di un tablet…') + '</span>';
+  }
+  function onMsg(o) {
+    if (o.f !== 'w' || o.k !== 'hello') return;
+    var nw = !viewers[o.vid] || now() - viewers[o.vid] > 75000;
+    viewers[o.vid] = now(); if (nw) force = true;
+    ui();
+  }
+  function snap(cb) {
+    var k = Math.min(1, 1600 / cg.width), W = Math.max(1, Math.round(cg.width * k)), H = Math.max(1, Math.round(cg.height * k));
+    var c = d.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d'); x.fillStyle = P.bg; x.fillRect(0, 0, W, H);
+    x.drawImage(cg, 0, 0, W, H); x.drawImage(cm, 0, 0, W, H);
+    var u = null; try { u = c.toDataURL('image/jpeg', 0.74); } catch (e) { u = null; }
+    cb(u ? dataUrlToBlob(u) : null, W, H);
+  }
+  function send() {
+    sending = true; lastSnapT = now(); force = false;
+    snap(function (b, W, H) {
+      if (!b) { sending = false; return; }
+      ntfyUpload(topic, b, 'lavagna.jpg', { f: 'w', k: 'snap', t: now(), n: ++seq, w: W, h: H }, null, function (ok) {
+        sending = false; lastSend = now();
+        if (ok) { backoff = 5000; fails = 0; } else { fails++; backoff = Math.min(40000, backoff * 2); force = true; }
+      });
+    });
+  }
+  function tick() {
+    ui();
+    if (!count() || sending) return;
+    var tn = now();
+    if (tn - lastSend < (force ? Math.min(backoff, 2500) : backoff)) return;
+    if (force || (shareDirtyT > lastSnapT && tn - shareDirtyT > 1500)) send();
+  }
+  function ensure() {
+    if (room) return;
+    room = rndId(14); topic = 'gessetto-' + room + 'v'; viewers = {}; force = false;
+    sub = ntfySub(topic, onMsg, null);
+    if (!timer) timer = setInterval(tick, 1000);
+  }
+  function draw() { ensure(); QR.draw($('qr2'), base() + '#vista=' + room); ui(); }
+  function renew() { if (sub) sub.close(); sub = null; room = null; draw(); }
+  function init() { tap($('shNew'), renew); }
+  return { open: draw, init: init, ui: ui };
+})();
+
+/* ---------- pagina del tablet / telefono che guarda ---------- */
+var Viewer = (function () {
+  var topic, vid = rndId(10), sub = null, lastT = 0, cur = null, got = false, helloT = null;
+  function st(cls, txt) { var e = $('vwS'); if (e) { e.className = 'st ' + cls; e.innerHTML = '<i></i>' + esc(txt); } }
+  function hello() { ntfyPost(topic, { f: 'w', k: 'hello', vid: vid }); }
+  function show(blob, o) {
+    var u = (w.URL || w.webkitURL).createObjectURL(blob), im = $('vwI');
+    im.onload = function () { if (cur) { try { (w.URL || w.webkitURL).revokeObjectURL(cur); } catch (e) {} } cur = u; };
+    im.src = u; $('vwD').href = u;
+    var t = new Date(o.t || now());
+    $('vwT').innerHTML = 'aggiornata alle ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + ':' + pad2(t.getSeconds());
+    got = true; st('ok', 'In diretta');
+  }
+  function onMsg(o, m) {
+    if (o.f !== 'w' || o.k !== 'snap' || !m.attachment || !m.attachment.url) return;
+    if (o.t && o.t < lastT) return; lastT = o.t || lastT;
+    ntfyGet(m.attachment.url, function (b) { if (b) show(b, o); });
+  }
+  function start(r) {
+    topic = 'gessetto-' + r + 'v';
+    addCls(d.body, 'view');
+    var mv = d.querySelector('meta[name=viewport]'); if (mv) mv.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=6,user-scalable=yes');
+    $('vw').innerHTML = '<div class="vh"><span class="st wait" id="vwS"><i></i>Collegamento…</span><span class="vt" id="vwT"></span><span class="f1"></span><a class="vb" id="vwD" download="lavagna.jpg">Salva immagine</a><button class="vb" id="vwF">Schermo intero</button></div><div id="vwC"><img id="vwI" alt=""></div>';
+    on($('vwF'), 'click', function () { var e = d.documentElement; try { (e.requestFullscreen || e.webkitRequestFullscreen || function () {}).call(e); } catch (x) {} });
+    sub = ntfySub(topic, onMsg, function () { hello(); });
+    helloT = setInterval(hello, 25000);
+    setTimeout(function () { hello(); }, 1500);
+    setTimeout(function () { if (!got) st('err', 'In attesa della lavagna… Sulla lavagna deve essere stata aperta la finestra «Collega telefono».'); }, 15000);
+  }
+  return { start: start };
+})();
+
 /* ================= AVVIO ================= */
 function startBoard() {
   pages = [newPage()]; cur = 0;
@@ -3002,8 +3181,12 @@ function startBoard() {
 function boot() {
   var m = /[#&]tel=([a-z0-9]+)/.exec(location.hash || '');
   if (m) { Phone.start(m[1]); return; }
+  m = /[#&]vista=([a-z0-9]+)/.exec(location.hash || '');
+  if (m) { Viewer.start(m[1]); return; }
   startBoard();
 }
+/* app installabile e utilizzabile offline (solo su https) */
+try { if (w.navigator.serviceWorker && (/^https:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname))) on(w, 'load', function () { w.navigator.serviceWorker.register('sw.js')['catch'](function () {}); }); } catch (e) {}
 if (d.readyState === 'loading') on(d, 'DOMContentLoaded', boot); else boot();
 })();
 
