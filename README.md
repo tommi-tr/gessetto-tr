@@ -29,7 +29,7 @@ Scorciatoie: Ctrl+Z / Ctrl+Y, Pag↑ / Pag↓, Esc, rotellina per scorrere, Ctrl
 
 1. Su [vercel.com](https://vercel.com) → *Add New… → Project* → importa `tommi-tr/gessetto-tr`.
 2. Framework: **Other**, nessun comando di build, cartella di output: la radice.
-3. Pubblica. Se l'indirizzo assegnato **non** è `https://gessetto-tr.vercel.app/`, aggiorna la costante `SITE_URL` all'inizio dello script in `index.html`: è l'indirizzo che il QR code mostra al telefono quando la lavagna gira da chiavetta.
+3. Pubblica. Il file `vercel.json` fa aprire anche `/guarda` (pagina dove l'alunno scrive il codice). Se l'indirizzo assegnato **non** è `https://gessetto-tr.vercel.app/`, aggiorna la costante `SITE_URL` all'inizio dello script in `index.html`: è l'indirizzo che il QR code mostra al telefono quando la lavagna gira da chiavetta.
 
 ## Collegare il telefono
 
@@ -53,7 +53,7 @@ Come funziona: i due dispositivi si «presentano» con brevi messaggi su [ntfy.s
 
 ## Versione
 
-1.0.0
+1.1.0
 
 
 ## Aggiornamento 18/11
@@ -75,3 +75,14 @@ Cinque dita ferme per 1 secondo (compare un anello giallo), poi si ruota la mano
 - **Invia sempre via internet**: nella finestra *Collega telefono* un interruttore salta il tentativo in rete locale (15 s) e usa subito ntfy.sh. Più lento e con limite di 15 MB a file; dopo averlo cambiato, inquadra di nuovo il codice sul telefono.
 - **Pagina del tablet** più essenziale: la lavagna occupa tutto lo schermo, con una piccola barra di sole icone in alto a destra (stato, ora, salva immagine, schermo intero/esci). Lo zoom (due dita, doppio tocco, rotellina) ingrandisce solo la lavagna, non la pagina.
 - **Pausa / Sincronizza sul tablet**: l'alunno sceglie. In diretta il pulsante mostra *Pausa*; in pausa l'immagine resta ferma e compaiono *Sincronizza* (aggiorna una volta) e *Riprendi diretta*. In pausa la lavagna non invia nulla, così si risparmia traffico.
+
+## Aggiornamento 30/11
+
+- **Condivisione tablet più robusta**: il codice (6 caratteri, per esempio `DON5AL`) resta lo stesso finché non lo cambi col pulsante di aggiornamento, anche se ricarichi la lavagna: la condivisione riparte da sola. Il collegamento ntfy si riconnette automaticamente (controllo ogni 110 s, ripresa al risveglio del tablet o al ritorno della rete). Ogni cambio di pagina o nuova lavagna invia subito un'immagine. Se un invio fallisce la lavagna lo dice e riprova (5, 10, 20, 40, 60 s). Se il tablet perde un'immagine, la richiede lui.
+- **Codice da digitare**: in *Extra → Collega telefono*, sotto il QR del tablet, c'è il codice in grande. Lo studente apre `gessettotr.vercel.app/guarda`, scrive il codice e vede la lavagna (0 e 1 vengono letti come O e I). Il codice non usa le lettere/cifre che si confondono.
+- **Barra colori e spessore spostabile**: trascina il punto in cima alla barra. Va a sinistra o a destra a qualsiasi altezza; vicino al bordo basso diventa orizzontale e gli altri pulsanti in basso si alzano. La posizione è ricordata.
+- **Salva su file**: *Extra → Salva su file* salva la pagina intera (non A4: le dimensioni dell'area usata) come PNG, PDF o **PDF in negativo** (sfondo chiaro, colori adattati per la stampa). Lo stesso pulsante è sulle lavagne salvate. Si apre la finestra di Windows e il file viene scritto davvero (se il browser non la supporta parte il download normale).
+- **Pulsanti Muovi / Penna / Gomma**: sempre uno solo attivo; il tocco viene riconosciuto anche con la mano che trema un po', e uno stato rimasto in sospeso viene azzerato.
+- **Elenchi che si chiudono**: zoom, spessore e le altre finestrelle si chiudono toccando altrove.
+- **Cambio scheda con tratti orizzontali**: probabilmente è un gesto del sistema (scorrimento orizzontale a più dita) o del browser. La lavagna blocca il gesto di scorrimento e di pinch della pagina. Se capita ancora in una sola classe, conviene controllare le impostazioni gesti del touchscreen/Windows e provare un altro browser.
+- Il service worker ora cerca prima la versione in rete della pagina (aggiornamenti subito disponibili) e usa la copia salvata se la rete manca.
