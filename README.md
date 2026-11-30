@@ -63,9 +63,9 @@ Come funziona: i due dispositivi si «presentano» con brevi messaggi su [ntfy.s
 - Per aprire i PDF senza internet copia `pdf.min.js` e `pdf.worker.min.js` (pdf.js 3.11.174) accanto a `index.html`: vengono usati al posto del CDN.
 - Impostazioni: nitidezza del tratto (3 livelli) e nome della rete Wi-Fi mostrato nel collegamento telefono.
 
-## Gesto "bacchetta del tempo"
+## Gesto a tre dita
 
-Cinque dita ferme per 1 secondo (compare un anello giallo), poi si ruota la mano: antiorario = Annulla, orario = Ripeti. Più si ruota, più va veloce; tenendo la mano ruotata continua finche si stacca.
+Appoggia insieme tre dita (pollice, indice e medio) sulla lavagna: annulla l'ultima cosa. Con quattro dita ripete. Ogni appoggio vale un passo (non si ripete tenendo le dita ferme) e compare un anello giallo. Non scatta se le dita scorrono o se è in corso un tratto. Sostituisce il vecchio gesto con rotazione della mano, che andava in conflitto con lo screenshot della lavagna.
 
 ## Aggiornamento 27/11
 
@@ -86,3 +86,10 @@ Cinque dita ferme per 1 secondo (compare un anello giallo), poi si ruota la mano
 - **Elenchi che si chiudono**: zoom, spessore e le altre finestrelle si chiudono toccando altrove.
 - **Cambio scheda con tratti orizzontali**: probabilmente è un gesto del sistema (scorrimento orizzontale a più dita) o del browser. La lavagna blocca il gesto di scorrimento e di pinch della pagina. Se capita ancora in una sola classe, conviene controllare le impostazioni gesti del touchscreen/Windows e provare un altro browser.
 - Il service worker ora cerca prima la versione in rete della pagina (aggiornamenti subito disponibili) e usa la copia salvata se la rete manca.
+
+## Aggiornamento 30/11 (2)
+
+- **Barra colori in basso**: ora sta nella stessa riga dei pulsanti, a sinistra o a destra del gruppo centrale (che si sposta se serve spazio), non più sotto. Se lo schermo è troppo stretto per stare tutto in una riga, sale sopra i pulsanti.
+- **Gesto a tre dita** al posto della bacchetta (vedi sopra).
+- **Codice scelto da te**: in *Extra → Collega telefono*, sotto il codice del tablet, scrivi il tuo (da 5 a 12 lettere o numeri, per esempio `AULA3B`) e tocca la spunta. Resta lo stesso, e quindi anche il QR, finché non lo cambi tu. Il pulsante di aggiornamento (nuovo codice casuale) chiede un secondo tocco per non perdere il codice per sbaglio. Lo 0 e l'1 si leggono come O e I. Attenzione: chi conosce il codice può guardare la lavagna, e due lavagne con lo stesso codice si mescolano; meglio un codice non banale. Chi guarda scrive il codice e tocca *Entra* (o Invio).
+- **Zoom**: si spegne da solo quando scegli un altro strumento (tranne la mano) o dopo un tratto.

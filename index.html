@@ -62,7 +62,6 @@ body.mir .grp{-webkit-box-direction:reverse;-webkit-flex-direction:row-reverse;f
 #colL.hor .csep{width:.1em;height:2.2em;margin:0 .6em}
 #colL.hor .thb{margin:0 .1em}
 #colL.mv{box-shadow:0 0 0 .25em rgba(255,255,255,.4);background:rgba(18,22,30,.85)}
-body.cb #gBC{bottom:9em}
 .dot{display:block;width:2.9em;height:2.9em;border-radius:50%;margin:.38em 0;border:.25em solid rgba(18,22,30,.92);box-sizing:border-box;position:relative}
 .dot.on{box-shadow:0 0 0 .2em #fff}
 .dot.cu{background:-webkit-linear-gradient(top,#8300b5,#0046ff,#00c8ff,#36d800,#ffee00,#ff8a00,#e00000);background:linear-gradient(180deg,#8300b5,#0046ff,#00c8ff,#36d800,#ffee00,#ff8a00,#e00000)}
@@ -74,14 +73,9 @@ body.cb #gBC{bottom:9em}
 .wf .wi svg{width:100%;height:100%}
 #tw{position:fixed;z-index:17;display:none;width:18em;height:18em;pointer-events:none}
 #tw .rg{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;border:.5em dashed rgba(255,255,255,.55);box-sizing:border-box}
-#tw.hold .rg{-webkit-animation:twh 1s linear;animation:twh 1s linear}
-#tw.arm .rg{border:.5em solid #ffd54a;box-shadow:0 0 3em rgba(255,213,74,.6);background:rgba(255,213,74,.10)}
-#tw .nd{position:absolute;left:50%;top:.5em;width:.5em;height:8.5em;margin-left:-.25em;border-radius:.3em;background:#ffd54a;-webkit-transform-origin:50% 8.5em;transform-origin:50% 8.5em;display:none}
-#tw.arm .nd{display:block}
+#tw.tap .rg{border:.5em solid #ffd54a;box-shadow:0 0 3em rgba(255,213,74,.6);background:rgba(255,213,74,.10)}
 #tw .ic{position:absolute;left:50%;top:50%;width:5em;height:5em;margin:-2.5em 0 0 -2.5em;color:#fff}
 #tw .ic svg{width:100%;height:100%}
-@-webkit-keyframes twh{from{-webkit-transform:scale(1.25);opacity:.2}to{-webkit-transform:scale(1);opacity:1}}
-@keyframes twh{from{transform:scale(1.25);opacity:.2}to{transform:scale(1);opacity:1}}
 #dbg{position:fixed;z-index:30;display:none;left:50%;top:1em;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(0,0,0,.78);color:#8f8;font:1.5em/1.3 monospace;padding:.5em 1em;border-radius:.8em;pointer-events:none;white-space:nowrap}
 .thb{display:block;position:relative;width:2.9em;height:3.2em;margin:.1em 0 .1em;padding:0;border:0;background:transparent;color:#fff}
 .thb i{position:absolute;left:50%;top:44%;border-radius:50%;background:#fff}
@@ -183,6 +177,7 @@ body.hid #gTR #bHide,body.hid #gTR #bFull{display:-webkit-box;display:-webkit-fl
 .dg{height:3.4em;padding:0 1em;width:auto}
 .dg span{font-size:1.5em;letter-spacing:.06em}
 #wTel{width:66em}
+#shIn{display:block;-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0;box-sizing:border-box;font:inherit;font-size:1.9em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.08);border:.1em solid rgba(255,255,255,.3);border-radius:.6em;padding:.35em .6em;outline:none;-webkit-user-select:text;user-select:text}
 .shc{font-size:5.4em;font-weight:600;letter-spacing:.14em;margin:0 0 .25em;font-variant-numeric:tabular-nums;color:#fff}
 #shUrl{word-break:break-all}
 .colq{padding:0 1.2em}
@@ -488,7 +483,9 @@ body.phone #ph{display:block}
 <div class="qrb"><canvas id="qr2" width="200" height="200"></canvas></div>
 <p class="tp">Inquadra con il tablet, oppure apri <b id="shUrl"></b> e scrivi il codice:</p>
 <div class="shc" id="shCode">······</div>
-<div class="fx" style="-webkit-box-align:center;-webkit-align-items:center;align-items:center"><span class="st wait" id="shS"><i></i><span>In attesa di un tablet…</span></span><button class="b" id="shNew" data-ic="refresh" aria-label="Nuovo codice di condivisione" style="margin-left:1em"></button></div>
+<div class="fx" style="-webkit-box-align:center;-webkit-align-items:center;align-items:center"><span class="st wait" id="shS"><i></i><span>In attesa di un tablet…</span></span><button class="b" id="shNew" data-ic="refresh" aria-label="Nuovo codice casuale" style="margin-left:1em"></button></div>
+<p class="tp2" style="margin:.9em 0 .4em">Oppure scegli tu il codice (resta uguale ogni volta, anche il QR):</p>
+<div class="fx" style="-webkit-box-align:center;-webkit-align-items:center;align-items:center"><input type="text" id="shIn" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="es. AULA3B"><button class="b" id="shSet" data-ic="check" aria-label="Usa questo codice" style="margin-left:.8em"></button></div>
 </div>
 </div>
 <div class="wf fx"><span class="wi" data-ic="wifi"></span><span id="tlW"></span></div>
@@ -499,7 +496,7 @@ body.phone #ph{display:block}
 <div class="rl" id="tlL"><div class="tp2" id="tlE">Ancora nulla.</div></div>
 </div>
 
-<div id="tw"><div class="rg"></div><div class="nd" id="twN"></div><div class="ic" id="twI"></div></div>
+<div id="tw"><div class="rg"></div><div class="ic" id="twI"></div></div>
 <div id="pov"></div>
 <div id="hov"><div id="hp"></div></div>
 <div id="dbg"></div>
@@ -687,7 +684,7 @@ var G = 5; /* lato del quadretto in em */
 var P = LS.get('prefs', null) || {};
 function dflt(k, v) { if (P[k] === undefined || P[k] === null) P[k] = v; }
 dflt('tool', 'pen'); dflt('pen', { c: '#ffffff', l: 3 }); dflt('hi', { c: '#facc15', l: 4 }); dflt('er', { l: 4 });
-dflt('custom', '#2fb3e8'); dflt('bg', '#26323a'); dflt('grid', 'auto'); dflt('pat', 'grid'); dflt('gl', 2); dflt('mir', false); dflt('shape', 'rect'); dflt('palm', true); dflt('qual', 1); dflt('ll', false); dflt('relay', false); dflt('shMan', false); dflt('dbg', false); dflt('wifi', ''); dflt('diag', 2); dflt('col', { side: 'l', y: 11 });
+dflt('custom', '#2fb3e8'); dflt('bg', '#26323a'); dflt('grid', 'auto'); dflt('pat', 'grid'); dflt('gl', 2); dflt('mir', false); dflt('shape', 'rect'); dflt('palm', true); dflt('qual', 1); dflt('ll', false); dflt('relay', false); dflt('shMan', false); dflt('dbg', false); dflt('wifi', ''); dflt('diag', 2); dflt('col', { side: 'l', y: 11, x: 0.25 });
 if (P.tool === 'shape' || P.tool === 'area' || P.tool === 'sel' || P.tool === 'hand') P.tool = 'pen';
 function savePrefs() { LS.set('prefs', P); }
 
@@ -1323,6 +1320,7 @@ function setTool(t) {
   if (t !== 'area') cancelArea();
   if (t !== 'shape' && t !== 'area' && t !== 'sel' && t !== 'hand') prevTool = t;
   P.tool = t; savePrefs();
+  if (zoomMode && t !== 'hand') setZoomMode(false);   /* lo zoom non resta acceso mentre si scrive */
   stage.className = 't-' + t;
   if (t !== 'sel') clearSel();
   var map = { hand: 'tHand', pen: 'tPen', hi: 'tHi', er: 'tEr', se: 'tSe' };
@@ -1443,6 +1441,7 @@ function stageMove0(list) {
 function stageUp0(p, e, cancel) {
   if (!drag) return;
   var k = drag.k, o;
+  if (zoomMode && !zoomPanel && (k === 'pen' || k === 'hi' || k === 'er')) setZoomMode(false);   /* tratto fatto con lo zoom "dimenticato": si spegne */
   if (k === 'pan') { rmCls(stage, 'dragging'); scheduleSave(); }
   else if (k === 'pen') {
     o = live; var n = o.pts.length / 3;
@@ -1753,83 +1752,43 @@ function initPinch() {
     if (n <= 0) { n = 0; tp = {}; pinchBlock = false; }
   }
 
-  /* ---- gesto "bacchetta del tempo": 5 dita ferme per 1 s, poi si ruota la mano ---- */
-  var wt = {}, wN = 0, wState = 0, wTimer = null, wTick = null, wAcc = 0, wc0 = null, wFrac = 0, wDir = 0, wLast = 0, WDEAD = 10;
+  /* ---- gesto a tre dita: appoggia pollice, indice e medio = Annulla; con quattro dita = Ripeti ---- */
+  var wt = {}, wN = 0, wTimer = null, wHide = null, wDone = false, wc0 = null;
   function wCnt() { var k, c = 0; for (k in wt) if (wt.hasOwnProperty(k)) c++; return c; }
-  function wCent(usePrev) {
+  function wCent() {
     var k, c = 0, x = 0, y = 0;
-    for (k in wt) if (wt.hasOwnProperty(k)) { x += usePrev ? wt[k].px : wt[k].x; y += usePrev ? wt[k].py : wt[k].y; c++; }
+    for (k in wt) if (wt.hasOwnProperty(k)) { x += wt[k].x; y += wt[k].y; c++; }
     return c ? { x: x / c, y: y / c } : { x: 0, y: 0 };
   }
-  function wRebase() { var k; for (k in wt) if (wt.hasOwnProperty(k)) { wt[k].px = wt[k].x; wt[k].py = wt[k].y; } }
-  function wUi(show, cls) {
+  function wFlash(ic) {
     var e = $('tw'); if (!e) return;
-    if (!show) { e.style.display = 'none'; rmCls(e, 'hold'); rmCls(e, 'arm'); return; }
-    var c = wCent(false);
-    e.style.display = 'block'; e.style.left = (c.x - 9 * em) + 'px'; e.style.top = (c.y - 9 * em) + 'px';
-    rmCls(e, 'hold'); rmCls(e, 'arm'); addCls(e, cls);
+    var c = wCent();
+    e.style.left = (c.x - 9 * em) + 'px'; e.style.top = (c.y - 9 * em) + 'px'; e.style.display = 'block'; e.className = 'tap';
+    $('twI').innerHTML = svg(ic);
+    clearTimeout(wHide); wHide = setTimeout(function () { e.style.display = 'none'; e.className = ''; }, 600);
   }
-  function wNeedle() {
-    var nd = $('twN'); if (!nd) return;
-    var deg = clamp(wAcc * 180 / Math.PI, -150, 150), t = 'rotate(' + deg + 'deg)';
-    nd.style.webkitTransform = t; nd.style.transform = t;
-    var a = Math.abs(deg) >= WDEAD;
-    $('twI').innerHTML = a ? svg(deg < 0 ? 'undo' : 'redo') : '';
-  }
-  function wStop() {
-    clearTimeout(wTimer); clearInterval(wTick); wTimer = null; wTick = null; wState = 0; wAcc = 0; wFrac = 0; wDir = 0; wUi(false);
-  }
-  function wArm() {
+  function wGo() {
     wTimer = null;
-    if (wN < 4 || wState !== 1) return;
-    var c = wCent(false);
-    if (dist(c.x, c.y, wc0.x, wc0.y) > 4 * em || Math.abs(wAcc) > 0.21) { wState = 0; wUi(false); return; }
-    wState = 2; wAcc = 0; wFrac = 0; wDir = 0; wRebase(); wLast = now();
-    try { if (w.navigator.vibrate) w.navigator.vibrate(40); } catch (e) {}
-    wUi(true, 'arm'); wNeedle();
-    wTick = setInterval(function () {
-      var t = now(), dt = Math.min(0.2, (t - wLast) / 1000); wLast = t;
-      var deg = wAcc * 180 / Math.PI, a = Math.abs(deg), dir = deg < 0 ? -1 : 1;
-      if (a < WDEAD) { wFrac = 0; wDir = 0; return; }
-      if (dir !== wDir) { wDir = dir; wFrac = 1; }
-      wFrac += Math.min(25, 2 + (a - WDEAD) / 5) * dt;
-      while (wFrac >= 1) { wFrac -= 1; if (dir < 0) undo(); else redo(); }
-    }, 50);
-  }
-  function wHold() {
-    clearTimeout(wTimer); wState = 1; wAcc = 0; wc0 = wCent(false); wRebase();
-    wUi(true, 'hold'); wTimer = setTimeout(wArm, 1000);
+    var c = wCnt(); if (c < 3 || c > 4 || wDone || !wandBlock || pz) return;
+    var cc = wCent(); if (wc0 && dist(cc.x, cc.y, wc0.x, wc0.y) > 4 * em) return;   /* se le dita scorrono non e' il gesto */
+    wDone = true;
+    try { if (w.navigator.vibrate) w.navigator.vibrate(30); } catch (e) {}
+    if (c === 3) { undo(); wFlash('undo'); } else { redo(); wFlash('redo'); }
   }
   function wDown(id, x, y) {
     var k, tn = now(); for (k in wt) if (wt.hasOwnProperty(k) && tn - wt[k].t > 8000) delete wt[k];
-    if (wCnt() < 3 && wState === 0) wandBlock = false;
-    wt[id] = { x: x, y: y, px: x, py: y, t: tn }; wN = wCnt();
+    if (wCnt() < 3) { wandBlock = false; wDone = false; }
+    wt[id] = { x: x, y: y, t: tn }; wN = wCnt();
     if (wN >= 3) {
       if (!drag || cancelDrag(wN >= 4)) wandBlock = true;
-      if (wN > 5 && wState === 0) return;
+      if (!wDone && wN <= 4) { clearTimeout(wTimer); wc0 = wCent(); wTimer = setTimeout(wGo, 180); }
     }
-    if (wN >= 4) { if (wState === 2) { wRebase(); } else wHold(); }
   }
-  function wMove(id, x, y) {
-    if (!wt[id] || wState === 0) { if (wt[id]) { wt[id].x = x; wt[id].y = y; wt[id].px = x; wt[id].py = y; wt[id].t = now(); } return; }
-    wt[id].x = x; wt[id].y = y; wt[id].t = now();
-    var pc = wCent(true), nc = wCent(false), k, s = 0, c = 0, a0, a1, df;
-    for (k in wt) if (wt.hasOwnProperty(k)) {
-      var o = wt[k];
-      if (dist(o.px, o.py, pc.x, pc.y) < 1.2 * em) continue;
-      a0 = Math.atan2(o.py - pc.y, o.px - pc.x); a1 = Math.atan2(o.y - nc.y, o.x - nc.x); df = a1 - a0;
-      while (df > Math.PI) df -= 2 * Math.PI; while (df < -Math.PI) df += 2 * Math.PI;
-      s += df; c++;
-    }
-    wRebase();
-    if (c) { wAcc += s / c; if (wState === 2) wNeedle(); }
-  }
+  function wMove(id, x, y) { if (wt[id]) { wt[id].x = x; wt[id].y = y; wt[id].t = now(); } }
   function wUp(id) {
     if (!wt[id]) return; delete wt[id]; wN = wCnt();
-    if (wN === 0) { wStop(); wandBlock = false; return; }
-    wRebase();
-    if (wN < 4 && wState === 1) wStop();
-    else if (wN < 3 && wState === 2) wStop();
+    if (wN < 3) { clearTimeout(wTimer); wTimer = null; wDone = false; }
+    if (wN === 0) wandBlock = false;
   }
   function wSync(e) {
     var seen = {}, i, t;
@@ -1932,10 +1891,38 @@ function colSide() { var c = P.col || {}; return c.side === 'b' ? 'b' : (c.side 
 function layoutCol() {
   var c = $('colL'); if (!c) return;
   var s = colSide(), st = c.style, vis = s === 'b' ? 'b' : (P.mir ? (s === 'l' ? 'r' : 'l') : s);
+  var gc = $('gBC'), gl = $('gBL'), gr = $('gBR');
   tglCls(c, 'hor', s === 'b'); tglCls(d.body, 'cb', s === 'b');
+  gc.style.left = ''; gc.style.webkitTransform = ''; gc.style.transform = '';
   if (s === 'b') {
-    st.top = 'auto'; st.bottom = '1.6em'; st.left = '50%'; st.right = 'auto';
-    st.webkitTransform = 'translateX(-50%)'; st.transform = 'translateX(-50%)';
+    /* in basso la barra sta nella stessa riga dei pulsanti, a sinistra o a destra del gruppo centrale: se serve lo sposta */
+    var gap = 1.4 * em, bw = c.offsetWidth, bh = c.offsetHeight, cw = gc.offsetWidth;
+    var rl = gl.getBoundingClientRect(), rr = gr.getBoundingClientRect();
+    var A = rl.left < rr.left ? rl : rr, B = rl.left < rr.left ? rr : rl;
+    var lo = A.right + gap, hi = B.left - gap, cx0 = (SW - cw) / 2;
+    var mid = clamp((P.col.x === undefined ? 0.25 : P.col.x) * SW, 0, SW), left = mid < SW / 2;
+    var bx, cx;
+    if (hi - lo >= bw + gap + cw) {
+      if (left) {
+        bx = clamp(mid - bw / 2, lo, hi - cw - gap - bw);
+        cx = Math.max(cx0, bx + bw + gap);
+        if (cx + cw > hi) cx = hi - cw;
+      } else {
+        bx = clamp(mid - bw / 2, lo + cw + gap, hi - bw);
+        cx = Math.min(cx0, bx - gap - cw);
+        if (cx < lo) cx = lo;
+      }
+      st.top = 'auto'; st.right = 'auto'; st.left = bx + 'px';
+      st.webkitTransform = 'none'; st.transform = 'none';
+      gc.style.webkitTransform = 'none'; gc.style.transform = 'none'; gc.style.left = cx + 'px';
+      var gb = gc.getBoundingClientRect();
+      st.bottom = ((SH - gb.bottom) + (gb.height - bh) / 2) + 'px';
+    } else {
+      /* schermo troppo stretto per stare tutti nella riga: la barra sale sopra i pulsanti */
+      st.top = 'auto'; st.right = 'auto'; st.left = '50%';
+      st.webkitTransform = 'translateX(-50%)'; st.transform = 'translateX(-50%)';
+      st.bottom = (SH - gc.getBoundingClientRect().top + 0.8 * em) + 'px';
+    }
   } else {
     st.webkitTransform = 'none'; st.transform = 'none'; st.bottom = 'auto';
     var h = c.offsetHeight / em, y = clamp(P.col.y, 7.5, Math.max(7.5, SH / em - h - 9));
@@ -1949,12 +1936,12 @@ function initColDrag() {
     down: function (p) { closeAllPops(); addCls(c, 'mv'); off = p.y - c.getBoundingClientRect().top; },
     move: function (l) {
       var p = l[l.length - 1], side;
-      if (p.y > SH - 16 * em && p.x > SW * 0.2 && p.x < SW * 0.8) side = 'b';
+      if (p.y > SH - 16 * em && p.x > SW * 0.16 && p.x < SW * 0.84) side = 'b';
       else {
         var vis = p.x < SW / 2 ? 'l' : 'r';
         side = P.mir ? (vis === 'l' ? 'r' : 'l') : vis;
       }
-      P.col = { side: side, y: clamp((p.y - off) / em, 7.5, 95) };
+      P.col = { side: side, y: clamp((p.y - off) / em, 7.5, 95), x: clamp(p.x / SW, 0, 1) };
       layoutCol();
     },
     up: function () { rmCls(c, 'mv'); savePrefs(); layoutCol(); }
@@ -2198,13 +2185,13 @@ function buildHelp() {
   h += '<h1>Gessetto</h1><p class="lead">Una lavagna digitale essenziale: funziona da chiavetta USB anche senza internet, oppure online. Tutto si salva da solo in questo browser.</p>';
   h += '<div class="cols"><div class="col"><h2>Scrivere e cancellare</h2>';
   h += it('hand', 'Mano', 'trascina per spostare la lavagna (è l\'unico modo per spostarla). Tocca di nuovo per tornare allo strumento di prima.');
-  h += it('zoom', 'Zoom', 'attiva la modalità zoom: compare un cursore con i livelli di ingrandimento e il ritorno al 100%, e con due dita avvicini o allontani per lo zoom libero. Lo zoom cambia solo mentre è attivo: toccalo di nuovo per spegnerlo.');
+  h += it('zoom', 'Zoom', 'attiva la modalità zoom: compare un cursore con i livelli di ingrandimento e il ritorno al 100%, e con due dita avvicini o allontani per lo zoom libero. Si spegne da solo quando scegli un altro strumento o scrivi un tratto.');
   h += it('pen', 'Penna', 'tratto da stilografica: si assottiglia e si allarga con la direzione, come un pennino.');
   h += it('hi', 'Evidenziatore', 'tratto largo e trasparente.');
   h += it('er', 'Gomma', 'cancella dove passa; il cerchio mostra la grandezza.');
   h += it('se', 'Gomma del tratto', 'lascia una scia: ogni tratto toccato dalla scia sparisce per intero, e con esso anche tutto ciò che la scia racchiude se la chiudi ad anello.');
   h += it('undo', 'Annulla', 'torna indietro di un passo.') + it('redo', 'Ripeti', 'rifà il passo annullato.');
-  h += it('grab', 'Sposta la barra dei colori', 'trascina il punto in cima: a destra, a sinistra, più su o più giù. Portala in basso e diventa orizzontale (gli altri pulsanti si alzano).');
+  h += it('grab', 'Sposta la barra dei colori', 'trascina il punto in cima: a destra, a sinistra, più su o più giù. Portala in basso e diventa orizzontale: sta nella riga dei pulsanti, a sinistra o a destra di quelli centrali, che si spostano se serve spazio.');
   h += it('', 'Colori e spessore', 'la colonna laterale sceglie il colore; il cerchio arcobaleno apre il colore personalizzato (spettro visibile in nm o codice esadecimale). Il cursore sotto regola lo spessore dello strumento attivo: penna, evidenziatore e gomma ricordano ciascuno il proprio.', 'dt');
   h += '</div><div class="col"><h2>Pagine e archivio</h2>';
   h += it('prev', 'Lavagna precedente', 'il numero accanto indica pagina attuale / totale.') + it('next', 'Lavagna successiva', '') + it('add', 'Aggiungi pagina', 'inserisce una pagina nuova dopo quella attuale.');
@@ -2214,13 +2201,13 @@ function buildHelp() {
   h += it('upload', 'Carica', '(in Extra) inserisce un\'immagine o un PDF dal computer.');
   h += it('save', 'Salva su file', '(in Extra) salva la pagina intera come PNG, PDF o PDF in negativo (sfondo chiaro, grande quanto l\'area usata). Lo stesso pulsante c\'è su ogni lavagna salvata.');
   h += it('screen', 'Guarda con un codice', '(in Extra) per vedere dal tablet la lavagna di un\'altra aula: scrivi il codice di 6 caratteri.');
-  h += it('undo', 'Bacchetta del tempo', 'appoggia tutte e cinque le dita e tienile ferme per un secondo (compare un anello giallo), poi ruota la mano: in senso antiorario annulla, in senso orario ripete. Più ruoti, più veloce va; se tieni la mano ruotata continua finché non la stacchi.');
+  h += it('undo', 'Annulla con tre dita', 'appoggia insieme tre dita (pollice, indice e medio) sulla lavagna: annulla l\'ultima cosa. Con quattro dita ripete. Ogni appoggio vale un passo; compare un anello giallo.');
   h += it('area', 'Salva lavagna', 'trascina un riquadro sull\'area da salvare e conferma.');
   h += it('shapes', 'Forme', 'rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro), retta, retta dei numeri reali, vettore e piano cartesiano (dall\'origine verso un angolo). Si cancellano anche solo in parte.');
   h += '</div><div class="col"><h2>In alto</h2>';
   h += it('gear', 'Impostazioni', 'colore dello sfondo, colore e spessore di quadretti o righe, pulisci o elimina la pagina.');
   h += it('extra', 'Extra', 'calcolatrice, calcolatrice scientifica, collega telefono.');
-  h += it('phone', 'Collega telefono', 'inquadra il QR col telefono: le foto compaiono sulla lavagna, i PDF arrivano una pagina per volta. Serve internet per avviare il collegamento. Per il tablet c\'è un secondo QR e un codice di 6 caratteri: l\'alunno può anche aprire il sito all\'indirizzo /guarda e scriverlo.');
+  h += it('phone', 'Collega telefono', 'inquadra il QR col telefono: le foto compaiono sulla lavagna, i PDF arrivano una pagina per volta. Serve internet per avviare il collegamento. Per il tablet c\'è un secondo QR e un codice: l\'alunno può anche aprire il sito all\'indirizzo /guarda e scriverlo. Il codice puoi sceglierlo tu (da 5 a 12 lettere o numeri) e resta uguale ogni volta.');
   h += it('eyeoff', 'Nascondi pulsanti', 'lascia visibili solo questo pulsante, lo schermo intero e l\'orologio.');
   h += it('full', 'Schermo intero', 'se non funziona usa il menu del browser o il tasto F11.');
   h += '<h2 style="margin-top:1.6em">Suggerimenti</h2><ul class="tips"><li>Ctrl+Z / Ctrl+Y annullano e ripetono; Pag↑ / Pag↓ cambiano pagina.</li><li>Ctrl+rotellina del mouse: zoom. La lavagna si sposta solo con lo strumento Mano.</li><li>I dati restano solo in questo browser: esporta le lavagne salvate se cambi computer.</li></ul>';
@@ -2882,7 +2869,9 @@ function genCode() {
   for (i = 0; i < 6; i++) o += CODE_AL.charAt((r ? r[i] : Math.floor(Math.random() * 256)) % CODE_AL.length);
   return o;
 }
-function normCode(v) { return String(v || '').toUpperCase().replace(/0/g, 'O').replace(/1/g, 'I').replace(/[^A-Z2-9]/g, '').slice(0, 6); }
+var CODE_MIN = 5, CODE_MAX = 12;
+/* lettere e cifre (0 e 1 si leggono come O e I, cosi' non si confondono) */
+function normCode(v) { return String(v || '').toUpperCase().replace(/0/g, 'O').replace(/1/g, 'I').replace(/[^A-Z2-9]/g, '').slice(0, CODE_MAX); }
 function rndId(n) {
   var s = '', a = 'abcdefghijkmnpqrstuvwxyz23456789', r = null;
   try { r = new Uint8Array(n); (w.crypto || w.msCrypto).getRandomValues(r); } catch (e) { r = null; }
@@ -3340,7 +3329,8 @@ var Share = (function () {
     else if (n) { cls = 'ok'; txt = n === 1 ? '1 tablet sta guardando' : n + ' dispositivi stanno guardando'; }
     else { cls = 'wait'; txt = 'In attesa di un tablet…'; }
     e.className = 'st ' + cls; e.innerHTML = '<i></i><span>' + txt + '</span>';
-    if (room && $('shCode')) $('shCode').innerHTML = esc(room);
+    if (room && $('shCode')) { $('shCode').innerHTML = esc(room); $('shCode').style.fontSize = (room.length <= 6 ? 5.4 : Math.max(2.6, 32 / room.length)) + 'em'; }
+    if (room && $('shIn') && $('shIn') !== d.activeElement) $('shIn').value = room;
   }
   function onMsg(o) {
     if (o.f !== 'w' || (o.k !== 'hello' && o.k !== 'req')) return;
@@ -3390,7 +3380,7 @@ var Share = (function () {
   function ensure() {
     if (room) return;
     room = normCode(LS.get('shareCode', ''));
-    if (room.length !== 6) { room = genCode(); LS.set('shareCode', room); }
+    if (room.length < CODE_MIN) { room = genCode(); LS.set('shareCode', room); }
     topic = 'gessetto-' + room.toLowerCase() + 'v'; viewers = {}; force = false; seq = 0; fails = 0;
     sub = ntfySub(topic, onMsg, null);
     if (!timer) timer = setInterval(tick, 1000);
@@ -3402,7 +3392,27 @@ var Share = (function () {
     ui();
   }
   function renew() { if (sub) sub.close(); sub = null; room = null; LS.set('shareCode', genCode()); draw(); }
-  function init() { tap($('shNew'), renew); }
+  /* il codice scelto dall'insegnante resta lo stesso (e quindi anche il QR) finche' non lo cambia lui */
+  function setCode() {
+    var inp = $('shIn'), c = normCode(inp.value);
+    if (c.length < CODE_MIN) { toast('Il codice deve avere da ' + CODE_MIN + ' a ' + CODE_MAX + ' lettere o numeri.', 3500); return; }
+    inp.value = c; try { inp.blur(); } catch (e) {}
+    if (c === room) { ui(); toast('Codice già in uso: ' + c, 2500); return; }
+    if (sub) sub.close(); sub = null; room = null; LS.set('shareCode', c); draw();
+    toast('Codice impostato: ' + c, 2500);
+  }
+  var armT = 0;
+  function init() {
+    /* il pulsante "nuovo codice casuale" chiede un secondo tocco: cosi' un tocco per sbaglio non cancella il codice scelto */
+    tap($('shNew'), function () {
+      var tn = now();
+      if (tn - armT < 4000) { armT = 0; renew(); return; }
+      armT = tn; toast('Tocca ancora per generare un nuovo codice casuale.', 3000);
+    });
+    tap($('shSet'), setCode);
+    on($('shIn'), 'input', function () { var c = normCode($('shIn').value); if ($('shIn').value !== c) $('shIn').value = c; });
+    on($('shIn'), 'keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); setCode(); } });
+  }
   /* dopo un ricaricamento la condivisione riprende da sola con lo stesso codice */
   function resume() { if (LS.get('shareOn', false)) ensure(); }
   return { open: draw, init: init, ui: ui, resume: resume };
@@ -3489,16 +3499,16 @@ var Viewer = (function () {
     addCls(d.body, 'view'); setViewport();
     var last = normCode(LS.get('viewCode', ''));
     $('vw').innerHTML = '<div id="vj"><div class="vjc"><h1>Gessetto</h1><p>Scrivi il codice che vedi sulla lavagna.</p>' +
-      '<input id="vjIn" type="text" maxlength="9" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="CODICE" value="' + esc(last.length === 6 ? last : '') + '">' +
+      '<input id="vjIn" type="text" maxlength="14" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="CODICE" value="' + esc(last.length >= CODE_MIN ? last : '') + '">' +
       '<div class="vje" id="vjE">' + esc(msg || '') + '</div><button id="vjB">Entra</button><button id="vjL" style="display:none">Torna alla lavagna</button></div></div>';
     var inp = $('vjIn');
     function go() {
       var c = normCode(inp.value);
-      if (c.length !== 6) { $('vjE').innerHTML = 'Il codice ha 6 lettere o numeri.'; return; }
+      if (c.length < CODE_MIN) { $('vjE').innerHTML = 'Il codice ha almeno ' + CODE_MIN + ' lettere o numeri.'; return; }
       try { inp.blur(); } catch (e) {}
       start(c);
     }
-    on(inp, 'input', function () { var c = normCode(inp.value); if (inp.value !== c) inp.value = c; $('vjE').innerHTML = ''; if (c.length === 6) go(); });
+    on(inp, 'input', function () { var c = normCode(inp.value); if (inp.value !== c) inp.value = c; $('vjE').innerHTML = ''; });
     on(inp, 'keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); go(); } });
     on($('vjB'), 'click', go);
     if (!/\/guarda\/?$/.test(location.pathname)) {
@@ -3509,12 +3519,12 @@ var Viewer = (function () {
   }
   function start(r) {
     code = String(r); topic = 'gessetto-' + code.toLowerCase() + 'v';
-    if (code.length === 6) LS.set('viewCode', code.toUpperCase());
+    if (code.length >= CODE_MIN) LS.set('viewCode', code.toUpperCase());
     if (sub) sub.close(); clearInterval(helloT); got = false; lastN = 0; lastT = 0; paused = false; want = false;
     addCls(d.body, 'view');
     var mv = d.querySelector('meta[name=viewport]'); if (mv) mv.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=6,user-scalable=yes');
     var mv2 = d.querySelector('meta[name=viewport]'); if (mv2) mv2.setAttribute('content', 'width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no');
-    $('vw').innerHTML = '<div id="vwC"><img id="vwI" alt="" draggable="false"></div><div id="vwM"><p>In attesa della lavagna…</p><p class="vc">' + esc(code.length === 6 ? code.toUpperCase() : '') + '</p><p class="vs">Se non compare, controlla il codice.</p><button id="vwK">Cambia codice</button></div><div class="vh"><span class="st wait" id="vwS" title="Collegamento…"><i></i></span><span class="vt" id="vwT"></span><button class="vb" id="vwP" aria-label="Pausa">' + svg('pause') + '</button><button class="vb" id="vwR" aria-label="Sincronizza" style="display:none">' + svg('refresh') + '</button><a class="vb" id="vwD" download="lavagna.jpg" aria-label="Salva immagine">' + svg('save') + '</a><button class="vb" id="vwF" aria-label="Schermo intero">' + svg('full') + '</button></div>';
+    $('vw').innerHTML = '<div id="vwC"><img id="vwI" alt="" draggable="false"></div><div id="vwM"><p>In attesa della lavagna…</p><p class="vc">' + esc(code.length >= CODE_MIN ? code.toUpperCase() : '') + '</p><p class="vs">Se non compare, controlla il codice.</p><button id="vwK">Cambia codice</button></div><div class="vh"><span class="st wait" id="vwS" title="Collegamento…"><i></i></span><span class="vt" id="vwT"></span><button class="vb" id="vwP" aria-label="Pausa">' + svg('pause') + '</button><button class="vb" id="vwR" aria-label="Sincronizza" style="display:none">' + svg('refresh') + '</button><a class="vb" id="vwD" download="lavagna.jpg" aria-label="Salva immagine">' + svg('save') + '</a><button class="vb" id="vwF" aria-label="Schermo intero">' + svg('full') + '</button></div>';
     var fsEl = function () { return d.fullscreenElement || d.webkitFullscreenElement; };
     var fsIcon = function () { $('vwF').innerHTML = svg(fsEl() ? 'fullx' : 'full'); };
     on($('vwF'), 'click', function () {
@@ -3587,7 +3597,7 @@ function boot() {
   var m = /[#&]tel=([a-z0-9]+)/.exec(location.hash || '');
   if (m) { Phone.start(m[1]); return; }
   m = /[#&]vista=([A-Za-z0-9]+)/.exec(location.hash || '');
-  if (m) { Viewer.start(m[1]); return; }
+  if (m && normCode(m[1]).length >= CODE_MIN) { Viewer.start(normCode(m[1])); return; }
   if (/[#&]guarda\b/.test(location.hash || '') || /\/guarda\/?$/.test(location.pathname)) { Viewer.join(); return; }
   startBoard();
 }
