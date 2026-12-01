@@ -25,6 +25,25 @@ Forme: rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro
 
 Scorciatoie: Ctrl+Z / Ctrl+Y, Pag↑ / Pag↓, Esc, rotellina per scorrere, Ctrl+rotellina per lo zoom.
 
+## Versione per Windows (Gessetto.exe)
+
+Per le lavagne digitali con Windows 10/11 (o il PC collegato) c'è anche la versione «programma».
+
+- Scarica `Gessetto-…-windows.zip` dalla pagina *Releases* del progetto, **estrai** la cartella (tasto destro → *Estrai tutto*) dove vuoi, anche su una chiavetta, e apri `Gessetto.exe`.
+- **Nessuna installazione**: non servono permessi di amministratore, non tocca il registro, non si avvia da solo, non si aggiorna da solo, non lascia programmi in background. Per toglierlo basta cancellare la cartella.
+- I dati (pagine, lavagne salvate, impostazioni) stanno nella cartella `Gessetto-dati` accanto a `Gessetto.exe`; se lì non si può scrivere, in `%APPDATA%\Gessetto`. Si possono copiare insieme alla cartella su un altro computer.
+- PNG e PDF si salvano con la finestra «Salva con nome» di Windows.
+- F11 o il pulsante della lavagna per lo schermo intero; si apre una sola copia per volta.
+- Rispetto al browser è la stessa lavagna, ma i dati non vengono cancellati da pulizie del browser o dalla cronologia, e non ci sono barre, schede o gesti del browser a disturbare.
+
+Per ricostruire lo .zip dopo aver modificato `index.html` (serve Node.js, funziona anche da Linux o Mac):
+
+```bash
+cd desktop && npm install && npm run dist
+```
+
+Il file pronto è in `desktop/dist/`.
+
 ## Pubblicare su Vercel
 
 1. Su [vercel.com](https://vercel.com) → *Add New… → Project* → importa `tommi-tr/gessetto-tr`.
