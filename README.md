@@ -25,6 +25,48 @@ Forme: rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro
 
 Scorciatoie: Ctrl+Z / Ctrl+Y, Pag↑ / Pag↓, Esc, rotellina per scorrere, Ctrl+rotellina per lo zoom.
 
+## Versione per Windows (Gessetto.exe)
+
+Per le lavagne digitali con Windows 10/11 (o il PC collegato) c'è anche la versione «programma».
+
+- Scarica `Gessetto-…-windows.zip` dalla pagina *Releases* del progetto, **estrai** la cartella (tasto destro → *Estrai tutto*) dove vuoi, anche su una chiavetta, e apri `Gessetto.exe`.
+- **Nessuna installazione**: non servono permessi di amministratore, non tocca il registro, non si avvia da solo, non si aggiorna da solo, non lascia programmi in background. Per toglierlo basta cancellare la cartella.
+- I dati (pagine, lavagne salvate, impostazioni) stanno nella cartella `Gessetto-dati` accanto a `Gessetto.exe`; se lì non si può scrivere, in `%APPDATA%\Gessetto`. Si possono copiare insieme alla cartella su un altro computer.
+- PNG e PDF si salvano con la finestra «Salva con nome» di Windows.
+- F11 o il pulsante della lavagna per lo schermo intero; si apre una sola copia per volta.
+- Rispetto al browser è la stessa lavagna, ma i dati non vengono cancellati da pulizie del browser o dalla cronologia, e non ci sono barre, schede o gesti del browser a disturbare.
+
+Per ricostruire lo .zip dopo aver modificato `index.html` (serve Node.js, funziona anche da Linux o Mac):
+
+```bash
+cd desktop && npm install && npm run dist
+```
+
+Il file pronto è in `desktop/dist/`.
+
+## Versione per Android (Gessetto.apk)
+
+Per le lavagne digitali con Android (5.0 o successivo) c'è un'app piccolissima (circa 130 KB) che contiene la stessa lavagna.
+
+- Scarica `Gessetto-…-android.apk` dalla pagina *Releases* direttamente dal browser della lavagna (o copialo con una chiavetta) e aprilo. Android chiede di permettere l'installazione «da questa fonte»: è un'autorizzazione che vale solo per l'app da cui apri il file (browser o gestore file) e si può togliere subito dopo.
+- **Unico permesso: Internet**, usato solo per collegare telefono e tablet. Non si avvia da sola, non resta attiva in background, non sostituisce la schermata Home, non legge altri file e non cambia impostazioni. Lo schermo intero vale solo mentre Gessetto è aperto.
+- Il tasto Indietro non chiude la lavagna: la mette da parte come il tasto Home.
+- PNG e PDF si salvano con la finestra «Salva» di Android (si sceglie la cartella); *Importa* e *Carica* usano il normale selettore di file.
+- I dati restano dentro l'app. **Disinstallando l'app si cancellano**: prima usa *Lavagne salvate → Esporta*.
+- Per disinstallarla: Impostazioni → App → Gessetto → Disinstalla.
+
+Per ricostruire l'APK (Ubuntu/Debian, senza Android Studio):
+
+```bash
+sudo apt install android-sdk android-sdk-platform-23 dalvik-exchange imagemagick zip default-jdk
+```
+
+```bash
+GESSETTO_KEYSTORE=/percorso/gessetto.keystore GESSETTO_KEYSTORE_PASS=... android/build.sh
+```
+
+Usa sempre la stessa chiave (`gessetto.keystore`, da conservare e **non** caricare nel progetto): con una chiave diversa la lavagna rifiuta l'aggiornamento e bisogna disinstallare (perdendo i dati) e reinstallare.
+
 ## Pubblicare su Vercel
 
 1. Su [vercel.com](https://vercel.com) → *Add New… → Project* → importa `tommi-tr/gessetto-tr`.

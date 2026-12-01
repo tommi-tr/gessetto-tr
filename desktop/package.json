@@ -1,0 +1,46 @@
+{
+  "name": "gessetto",
+  "productName": "Gessetto",
+  "version": "1.1.0",
+  "description": "Gessetto - lavagna digitale per la scuola (versione per Windows)",
+  "author": "Gessetto",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "copia": "node copia-lavagna.js",
+    "start": "npm run copia && electron .",
+    "dist": "npm run copia && electron-builder --win dir --x64 && node finisci-exe.js && electron-builder --win zip --x64 --prepackaged dist/win-unpacked"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.0.12",
+    "png-to-ico": "^2.1.8",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "it.scuola.gessetto",
+    "productName": "Gessetto",
+    "artifactName": "Gessetto-${version}-windows.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "app/**",
+      "package.json"
+    ],
+    "asar": true,
+    "compression": "normal",
+    "electronLanguages": [
+      "it",
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        "zip"
+      ],
+      "signAndEditExecutable": false
+    }
+  }
+}
