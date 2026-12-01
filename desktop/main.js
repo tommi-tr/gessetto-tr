@@ -114,7 +114,6 @@ function createWindow() {
   /* la finestra mostra solo la lavagna; il resto va nel browser normale */
   wc.setWindowOpenHandler(function (d) {
     if (isWeb(d.url)) shell.openExternal(d.url);
-    else if (/^blob:/.test(d.url)) wc.downloadURL(d.url);
     return { action: 'deny' };
   });
   wc.on('will-navigate', function (e, u) {

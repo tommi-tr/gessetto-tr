@@ -44,6 +44,29 @@ cd desktop && npm install && npm run dist
 
 Il file pronto è in `desktop/dist/`.
 
+## Versione per Android (Gessetto.apk)
+
+Per le lavagne digitali con Android (5.0 o successivo) c'è un'app piccolissima (circa 130 KB) che contiene la stessa lavagna.
+
+- Scarica `Gessetto-…-android.apk` dalla pagina *Releases* direttamente dal browser della lavagna (o copialo con una chiavetta) e aprilo. Android chiede di permettere l'installazione «da questa fonte»: è un'autorizzazione che vale solo per l'app da cui apri il file (browser o gestore file) e si può togliere subito dopo.
+- **Unico permesso: Internet**, usato solo per collegare telefono e tablet. Non si avvia da sola, non resta attiva in background, non sostituisce la schermata Home, non legge altri file e non cambia impostazioni. Lo schermo intero vale solo mentre Gessetto è aperto.
+- Il tasto Indietro non chiude la lavagna: la mette da parte come il tasto Home.
+- PNG e PDF si salvano con la finestra «Salva» di Android (si sceglie la cartella); *Importa* e *Carica* usano il normale selettore di file.
+- I dati restano dentro l'app. **Disinstallando l'app si cancellano**: prima usa *Lavagne salvate → Esporta*.
+- Per disinstallarla: Impostazioni → App → Gessetto → Disinstalla.
+
+Per ricostruire l'APK (Ubuntu/Debian, senza Android Studio):
+
+```bash
+sudo apt install android-sdk android-sdk-platform-23 dalvik-exchange imagemagick zip default-jdk
+```
+
+```bash
+GESSETTO_KEYSTORE=/percorso/gessetto.keystore GESSETTO_KEYSTORE_PASS=... android/build.sh
+```
+
+Usa sempre la stessa chiave (`gessetto.keystore`, da conservare e **non** caricare nel progetto): con una chiave diversa la lavagna rifiuta l'aggiornamento e bisogna disinstallare (perdendo i dati) e reinstallare.
+
 ## Pubblicare su Vercel
 
 1. Su [vercel.com](https://vercel.com) → *Add New… → Project* → importa `tommi-tr/gessetto-tr`.

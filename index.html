@@ -515,6 +515,8 @@ var SITE_URL = 'https://gessettotr.vercel.app/';
 var NTFY = 'https://ntfy.sh/';
 
 var d = document, w = window;
+/* app per Android: ponte verso il sistema (salvataggio file, schermo intero). Assente su sito, chiavetta e Windows. */
+var AND = (function () { try { return w.GessettoAndroid || null; } catch (e) { return null; } })();
 function $(id) { return d.getElementById(id); }
 function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
 function now() { return new Date().getTime(); }
@@ -2163,9 +2165,10 @@ function initZoom() {
 }
 
 /* ---- schermo intero, orologio, inversione, nascondi ---- */
-function fsEl() { return d.fullscreenElement || d.webkitFullscreenElement || d.mozFullScreenElement || d.msFullscreenElement; }
+function fsEl() { if (AND) { try { return AND.isFullscreen() ? d.documentElement : null; } catch (e) { return null; } } return d.fullscreenElement || d.webkitFullscreenElement || d.mozFullScreenElement || d.msFullscreenElement; }
 function toggleFull() {
   var e = d.documentElement;
+  if (AND) { try { AND.setFullscreen(!AND.isFullscreen()); } catch (x) {} updFull(); return; }
   try {
     if (fsEl()) { (d.exitFullscreen || d.webkitExitFullscreen || d.mozCancelFullScreen || d.msExitFullscreen).call(d); return; }
     var f = e.requestFullscreen || e.webkitRequestFullscreen || e.webkitRequestFullScreen || e.mozRequestFullScreen || e.msRequestFullscreen;
@@ -2423,6 +2426,12 @@ function makePdf(cv, pageW, pageH) {
   return new Blob(parts, { type: 'application/pdf' });
 }
 function download(blob, name) {
+  if (AND) {   /* l'app Android apre la finestra "Salva" del sistema */
+    var fr = new FileReader();
+    fr.onload = function () { var s = String(fr.result); try { AND.saveFile(name, blob.type || 'application/octet-stream', s.slice(s.indexOf(',') + 1)); } catch (e) { toast('Salvataggio non riuscito.'); } };
+    fr.readAsDataURL(blob);
+    return;
+  }
   var u = (w.URL || w.webkitURL).createObjectURL(blob), a = d.createElement('a');
   a.href = u; a.download = name; a.style.display = 'none'; d.body.appendChild(a);
   try { a.click(); } catch (e) { w.open(u, '_blank'); }
@@ -2441,7 +2450,7 @@ function askFile(name, mime, ext) {
   } catch (e) { return null; }
 }
 function writeFile(pick, blob, name) {
-  function fallback() { download(blob, name); toast('Salvato: ' + name + ' (nella cartella Download)', 4000); }
+  function fallback() { download(blob, name); if (!AND) toast('Salvato: ' + name + ' (nella cartella Download)', 4000); }
   if (!pick) { fallback(); return; }
   pick.then(function (h) {
     return h.createWritable().then(function (wr) { return wr.write(blob).then(function () { return wr.close(); }); }).then(function () { toast('Salvato: ' + h.name, 3500); });
@@ -3069,7 +3078,7 @@ var Tel = (function () {
     } else {
       var u = (w.URL || w.webkitURL).createObjectURL(blob), b = d.createElement('button');
       b.className = 'b'; b.innerHTML = svg('open'); b.setAttribute('aria-label', 'Apri');
-      tap(b, function () { var x = w.open(u, '_blank'); if (!x) download(blob, name); });
+      tap(b, function () { var x = AND ? null : w.open(u, '_blank'); if (!x) download(blob, name); });
       addRow(name, Math.round(blob.size / 1024) + ' KB', null, b);
       toast('Ricevuto: ' + name);
     }
