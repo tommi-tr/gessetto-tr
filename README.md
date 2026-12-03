@@ -95,7 +95,7 @@ Come funziona: i due dispositivi si «presentano» con brevi messaggi su [ntfy.s
 
 ## Versione
 
-1.1.0
+1.1.1
 
 
 ## Aggiornamento 18/11
@@ -135,3 +135,9 @@ Appoggia insieme tre dita (pollice, indice e medio) sulla lavagna: annulla l'ult
 - **Gesto a tre dita** al posto della bacchetta (vedi sopra).
 - **Codice scelto da te**: in *Extra → Collega telefono*, sotto il codice del tablet, scrivi il tuo (da 5 a 12 lettere o numeri, per esempio `AULA3B`) e tocca la spunta. Resta lo stesso, e quindi anche il QR, finché non lo cambi tu. Il pulsante di aggiornamento (nuovo codice casuale) chiede un secondo tocco per non perdere il codice per sbaglio. Lo 0 e l'1 si leggono come O e I. Attenzione: chi conosce il codice può guardare la lavagna, e due lavagne con lo stesso codice si mescolano; meglio un codice non banale. Chi guarda scrive il codice e tocca *Entra* (o Invio).
 - **Zoom**: si spegne da solo quando scegli un altro strumento (tranne la mano) o dopo un tratto.
+
+## Aggiornamento 3/12
+
+- **Palmo**: la cancellazione col palmo (*Impostazioni → Cancella con il palmo*) funziona anche con le dita appoggiate insieme al palmo: non viene più scambiata per il gesto a tre dita.
+- **Aggiornamenti automatici**: la pagina cerca la versione nuova all'apertura, quando la scheda torna visibile e ogni 10 minuti. Se ne trova una compare in alto *«È disponibile una versione nuova. Aggiorna ora»*: il tocco salva la lavagna, svuota la copia vecchia e ricarica. In *Guida* c'è anche *Cerca aggiornamenti*. `vercel.json` impedisce al browser di tenere vecchie copie di `index.html` e `sw.js`.
+- **Una volta sola** su ogni browser che aveva la versione vecchia: ricaricare la pagina due volte (oppure Ctrl+F5). Dalla 1.1.1 in poi non serve più.

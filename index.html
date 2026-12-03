@@ -222,6 +222,9 @@ body.hid #gTR #bHide,body.hid #gTR #bFull{display:-webkit-box;display:-webkit-fl
 /* conferma, avviso */
 #cf{width:40em;z-index:33}
 #cf .msg{font-size:2em;line-height:1.35;margin:0 0 1.2em}
+#upd{position:fixed;z-index:70;display:none;left:50%;top:1.2em;-webkit-transform:translateX(-50%);transform:translateX(-50%);padding:.7em .8em .7em 1.3em;font-size:1.7em;background:rgba(16,18,28,.97);border:.06em solid #ffd54a;border-radius:.9em;color:#fff;white-space:nowrap}
+#upd span{margin-right:.9em}
+#upd .b{display:inline-block;width:auto;height:auto;padding:.45em 1em;font:inherit;font-weight:600;color:#fff}
 #toast{position:fixed;z-index:60;display:none;left:50%;bottom:9em;-webkit-transform:translateX(-50%);transform:translateX(-50%);max-width:60em;padding:.9em 1.4em;font-size:1.8em;line-height:1.3;background:rgba(16,18,28,.96);border:.06em solid rgba(255,255,255,.35);border-radius:.8em;color:#fff;text-align:center}
 
 /* guida */
@@ -501,6 +504,7 @@ body.phone #ph{display:block}
 <div id="hov"><div id="hp"></div></div>
 <div id="dbg"></div>
 <div id="toast"></div>
+<div id="upd"></div>
 </div>
 
 <div id="ph"></div>
@@ -508,7 +512,7 @@ body.phone #ph{display:block}
 <script>
 (function () {
 'use strict';
-var VERSION = '1.1.0';
+var VERSION = '1.1.1';
 var REPO = 'https://github.com/tommi-tr/gessetto-tr';
 /* Indirizzo pubblico del sito (Vercel): serve al telefono quando la lavagna gira da chiavetta USB. */
 var SITE_URL = 'https://gessettotr.vercel.app/';
@@ -1755,7 +1759,7 @@ function initPinch() {
   }
 
   /* ---- gesto a tre dita: appoggia pollice, indice e medio = Annulla; con quattro dita = Ripeti ---- */
-  var wt = {}, wN = 0, wTimer = null, wHide = null, wDone = false, wc0 = null;
+  var wt = {}, wN = 0, wTimer = null, wHide = null, wDone = false, wc0 = null, wPalm = 0;
   function wCnt() { var k, c = 0; for (k in wt) if (wt.hasOwnProperty(k)) c++; return c; }
   function wCent() {
     var k, c = 0, x = 0, y = 0;
@@ -1772,16 +1776,18 @@ function initPinch() {
   function wGo() {
     wTimer = null;
     var c = wCnt(); if (c < 3 || c > 4 || wDone || !wandBlock || pz) return;
+    if (now() - wPalm < 1500 || (drag && drag.palm)) return;   /* e' un palmo che cancella (con le dita appoggiate), non il gesto */
     var cc = wCent(); if (wc0 && dist(cc.x, cc.y, wc0.x, wc0.y) > 4 * em) return;   /* se le dita scorrono non e' il gesto */
     wDone = true;
     try { if (w.navigator.vibrate) w.navigator.vibrate(30); } catch (e) {}
     if (c === 3) { undo(); wFlash('undo'); } else { redo(); wFlash('redo'); }
   }
-  function wDown(id, x, y) {
+  function wDown(id, x, y, big) {
     var k, tn = now(); for (k in wt) if (wt.hasOwnProperty(k) && tn - wt[k].t > 8000) delete wt[k];
     if (wCnt() < 3) { wandBlock = false; wDone = false; }
     wt[id] = { x: x, y: y, t: tn }; wN = wCnt();
-    if (wN >= 3) {
+    if (big) wPalm = tn;
+    if (wN >= 3 && tn - wPalm > 1500 && !(drag && drag.palm)) {
       if (!drag || cancelDrag(wN >= 4)) wandBlock = true;
       if (!wDone && wN <= 4) { clearTimeout(wTimer); wc0 = wCent(); wTimer = setTimeout(wGo, 180); }
     }
@@ -1794,7 +1800,7 @@ function initPinch() {
   }
   function wSync(e) {
     var seen = {}, i, t;
-    for (i = 0; i < e.touches.length; i++) { t = e.touches[i]; seen[t.identifier] = 1; if (!wt[t.identifier]) wDown(t.identifier, t.clientX, t.clientY); else wMove(t.identifier, t.clientX, t.clientY); }
+    for (i = 0; i < e.touches.length; i++) { t = e.touches[i]; seen[t.identifier] = 1; if (!wt[t.identifier]) wDown(t.identifier, t.clientX, t.clientY, 2 * Math.max(t.radiusX || t.webkitRadiusX || 0, t.radiusY || t.webkitRadiusY || 0) >= palmMin()); else { wMove(t.identifier, t.clientX, t.clientY); if (2 * Math.max(t.radiusX || t.webkitRadiusX || 0, t.radiusY || t.webkitRadiusY || 0) >= palmMin()) wPalm = now(); } }
     for (var k in wt) if (wt.hasOwnProperty(k) && !seen[k]) wUp(k);
   }
   if (w.PointerEvent) {
@@ -2214,9 +2220,10 @@ function buildHelp() {
   h += it('eyeoff', 'Nascondi pulsanti', 'lascia visibili solo questo pulsante, lo schermo intero e l\'orologio.');
   h += it('full', 'Schermo intero', 'se non funziona usa il menu del browser o il tasto F11.');
   h += '<h2 style="margin-top:1.6em">Suggerimenti</h2><ul class="tips"><li>Ctrl+Z / Ctrl+Y annullano e ripetono; Pag↑ / Pag↓ cambiano pagina.</li><li>Ctrl+rotellina del mouse: zoom. La lavagna si sposta solo con lo strumento Mano.</li><li>I dati restano solo in questo browser: esporta le lavagne salvate se cambi computer.</li></ul>';
-  h += '</div></div><div class="ft"><span class="ver">Versione ' + VERSION + '</span><a href="' + REPO + '" target="_blank" rel="noopener">' + REPO.replace('https://', '') + '</a></div>';
+  h += '</div></div><div class="ft"><span class="ver">Versione ' + VERSION + '</span><button class="b" id="hpUpd" style="width:auto;height:auto;padding:.4em .9em;font:inherit;color:#fff">Cerca aggiornamenti</button><a href="' + REPO + '" target="_blank" rel="noopener">' + REPO.replace('https://', '') + '</a></div>';
   $('hp').innerHTML = h;
   tap($('hpX'), function () { $('hov').style.display = 'none'; });
+  tap($('hpUpd'), function () { $('hpUpd').textContent = 'Aggiorno…'; hardUpdate(); });
 }
 
 /* ---- tastiera ---- */
@@ -3611,7 +3618,40 @@ function boot() {
   startBoard();
 }
 /* app installabile e utilizzabile offline (solo su https) */
-try { if (w.navigator.serviceWorker && (/^https:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname))) on(w, 'load', function () { w.navigator.serviceWorker.register('sw.js')['catch'](function () {}); }); } catch (e) {}
+/* Aggiornamenti: il service worker cerca la versione nuova all'apertura, quando la scheda torna visibile e ogni 10 minuti.
+   Se la pagina aperta e' vecchia compare l'avviso "Aggiorna ora"; dopo l'aggiornamento tutto riparte dai dati salvati. */
+function hardUpdate() {
+  try { saveNow(); } catch (e) {}
+  var done = false; function go() { if (done) return; done = true; location.reload(); }
+  setTimeout(go, 2500);
+  try {
+    var ps = [];
+    if (w.caches && caches.keys) ps.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches['delete'](k); })); }));
+    if (w.navigator.serviceWorker) ps.push(w.navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+    Promise.all(ps).then(go, go);
+  } catch (e) { go(); }
+}
+function showUpd() {
+  var u = $('upd'); if (!u || u.style.display === 'block') return;
+  u.style.display = 'block'; u.innerHTML = '<span>È disponibile una versione nuova.</span><button class="b" id="updB">Aggiorna ora</button>';
+  tap($('updB'), function () { $('updB').textContent = 'Aggiorno…'; hardUpdate(); });
+}
+try {
+  if (w.navigator.serviceWorker && (/^https:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname))) {
+    var hadCtl = !!w.navigator.serviceWorker.controller, swReg = null, t0u = now();
+    w.navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadCtl) { hadCtl = true; return; }   /* prima installazione: niente da aggiornare */
+      showUpd();
+    });
+    var chk = function () { try { if (swReg) swReg.update()['catch'](function () {}); } catch (e) {} };
+    on(w, 'load', function () {
+      w.navigator.serviceWorker.register('sw.js').then(function (r) { swReg = r; chk(); }, function () {});
+      setInterval(chk, 600000);
+      on(d, 'visibilitychange', function () { if (!d.hidden) chk(); });
+      on(w, 'online', chk);
+    });
+  }
+} catch (e) {}
 if (d.readyState === 'loading') on(d, 'DOMContentLoaded', boot); else boot();
 })();
 
