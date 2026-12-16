@@ -1,7 +1,7 @@
 /* Gessetto: funziona anche senza internet dopo la prima apertura.
    Pagina: prima la versione in rete (cosi' gli aggiornamenti arrivano subito), se la rete tarda o manca
    quella salvata. Il resto: risposta subito dalla copia salvata, aggiornamento in background. */
-var CACHE = 'gessetto-v3';
+var CACHE = 'gessetto-v4';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
