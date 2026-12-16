@@ -224,6 +224,9 @@ body.hid #gTR #bHide,body.hid #gTR #bFull{display:-webkit-box;display:-webkit-fl
 #cf .msg{font-size:2em;line-height:1.35;margin:0 0 1.2em}
 #upd{position:fixed;z-index:70;display:none;left:50%;top:1.2em;-webkit-transform:translateX(-50%);transform:translateX(-50%);padding:.7em .8em .7em 1.3em;font-size:1.7em;background:rgba(16,18,28,.97);border:.06em solid #ffd54a;border-radius:.9em;color:#fff;white-space:nowrap}
 #upd span{margin-right:.9em}
+#fnB{position:fixed;z-index:19;display:none;width:auto;min-width:4.4em;padding:0 .8em;font:italic 600 1.9em "Times New Roman",Times,serif;color:#fff}
+#pFn{width:46em;z-index:33}
+#fnIn{display:block;-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0;box-sizing:border-box;font:inherit;font-size:1.9em;color:#fff;background:rgba(255,255,255,.08);border:.1em solid rgba(255,255,255,.3);border-radius:.6em;padding:.35em .6em;outline:none;-webkit-user-select:text;user-select:text}
 #upd .b{display:inline-block;width:auto;height:auto;padding:.45em 1em;font:inherit;font-weight:600;color:#fff}
 #toast{position:fixed;z-index:60;display:none;left:50%;bottom:9em;-webkit-transform:translateX(-50%);transform:translateX(-50%);max-width:60em;padding:.9em 1.4em;font-size:1.8em;line-height:1.3;background:rgba(16,18,28,.96);border:.06em solid rgba(255,255,255,.35);border-radius:.8em;color:#fff;text-align:center}
 
@@ -379,6 +382,7 @@ body.phone #ph{display:block}
 <button class="b" data-s="ellipse" data-ic="ellipse" aria-label="Ellisse"></button>
 <button class="b" data-s="circle" data-ic="circle" aria-label="Circonferenza"></button>
 <button class="b" data-s="line" data-ic="line" aria-label="Retta"></button>
+<button class="b" data-s="ray" data-ic="ray" aria-label="Semiretta"></button>
 <button class="b" data-s="nline" data-ic="nline" aria-label="Retta dei numeri reali"></button>
 <button class="b" data-s="arrow" data-ic="arrow" aria-label="Freccia (vettore)"></button>
 <button class="b" data-s="axes" data-ic="axes" aria-label="Piano cartesiano"></button>
@@ -505,6 +509,8 @@ body.phone #ph{display:block}
 <div id="dbg"></div>
 <div id="toast"></div>
 <div id="upd"></div>
+<button class="b" id="fnB" aria-label="Scrivi la funzione">f(x)</button>
+<div class="pop" id="pFn"><p class="ttl" style="margin-bottom:.8em">Funzione sul piano</p><div class="fx" style="-webkit-box-align:center;-webkit-align-items:center;align-items:center"><span class="sub" style="margin:0 .6em 0 0">y =</span><input type="text" id="fnIn" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. x^2 - 3   sin(x)   2x+1"></div><p class="sub" id="fnE" style="margin:.6em 0 .2em;min-height:1.3em;color:#ffd54a;font-size:1.4em"></p><p class="sub" style="margin:0 0 1em;font-size:1.25em;opacity:.7">Usa x, + − * / ^ e le funzioni sin, cos, tan, sqrt, abs, ln, log, exp. Una tacca = 1.</p><div class="krow"><button class="k wd" id="fnDel"><span>Togli</span></button><button class="k wd" id="fnNo"><span>Annulla</span></button><button class="k ok" id="fnOk"><span>OK</span></button></div></div>
 </div>
 
 <div id="ph"></div>
@@ -512,7 +518,7 @@ body.phone #ph{display:block}
 <script>
 (function () {
 'use strict';
-var VERSION = '1.1.1';
+var VERSION = '1.2.0';
 var REPO = 'https://github.com/tommi-tr/gessetto-tr';
 /* Indirizzo pubblico del sito (Vercel): serve al telefono quando la lavagna gira da chiavetta USB. */
 var SITE_URL = 'https://gessettotr.vercel.app/';
@@ -592,6 +598,7 @@ var IC = {
   ellipse: '<ellipse cx="12" cy="12" rx="9.5" ry="6"/>',
   circle: '<circle cx="12" cy="12" r="8.5"/><path d="M12 12h.01"/>',
   line: '<path d="M6.5 17.5l11-11"/><path d="M2.5 21.5l1.2-1.2M20.3 3.7l1.2-1.2" opacity=".55"/>',
+  ray: '<circle cx="5.5" cy="18.5" r="1.9"/><path d="M7 17l11-11"/><path d="M20 4l1.2-1.2" opacity=".55"/>',
   nline: '<path d="M6.5 12H21M18 9l3 3-3 3"/><path d="M1.5 12h1.2M4 12h1" opacity=".55"/><circle cx="11" cy="12" r="1.6"/>',
   arrow: '<path d="M4.5 19.5l15-15"/><path d="M11 4.5h8.5V13"/>',
   axes: '<path d="M7 21.5V3M4.5 5.5L7 3l2.5 2.5"/><path d="M2.5 17h19M19 14.5l2.5 2.5-2.5 2.5"/><path d="M11 16v2M15 16v2M6 13h2M6 9h2"/>',
@@ -880,6 +887,60 @@ function fadeDashes(px, py, ux, uy, w, out) {
     out.push({ p: [px + ux * a, py + uy * a, px + ux * (a + dash), py + uy * (a + dash)], alpha: 0.8 * (1 - i / 5) });
   }
 }
+/* ---- funzioni sul piano cartesiano: analisi del testo (senza eval) e tracciato ---- */
+var FN_NAMES = ['asin', 'acos', 'atan', 'sqrt', 'sin', 'cos', 'tan', 'abs', 'exp', 'log', 'ln', 'pi', 'x', 'e'];
+var FN_F = { asin: Math.asin, acos: Math.acos, atan: Math.atan, sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, abs: Math.abs, exp: Math.exp, ln: Math.log, log: function (v) { return Math.log(v) / Math.LN10; } };
+function fnParse(src) {
+  var s = String(src).toLowerCase().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/π/g, 'pi').replace(/,/g, '.').replace(/\s+/g, '').replace(/^(y|f\(x\))=/, '');
+  var pos = 0;
+  function bad() { throw new Error('fn'); }
+  function ex() {
+    var a = tm(), c, b;
+    while ((c = s.charAt(pos)) === '+' || c === '-') { pos++; b = tm(); a = (function (a, b, m) { return m ? function (x) { return a(x) - b(x); } : function (x) { return a(x) + b(x); }; })(a, b, c === '-'); }
+    return a;
+  }
+  function tm() {
+    var a = un(), c, b;
+    for (;;) {
+      c = s.charAt(pos);
+      if (c === '*' || c === '/') { pos++; b = un(); a = (function (a, b, dv) { return dv ? function (x) { return a(x) / b(x); } : function (x) { return a(x) * b(x); }; })(a, b, c === '/'); }
+      else if (c && /[0-9.a-z(]/.test(c)) { b = pw(); a = (function (a, b) { return function (x) { return a(x) * b(x); }; })(a, b); }
+      else return a;
+    }
+  }
+  function un() { var c = s.charAt(pos), a; if (c === '-') { pos++; a = un(); return function (x) { return -a(x); }; } if (c === '+') { pos++; return un(); } return pw(); }
+  function pw() { var a = at(), b; if (s.charAt(pos) === '^') { pos++; b = un(); return (function (a, b) { return function (x) { return Math.pow(a(x), b(x)); }; })(a, b); } return a; }
+  function at() {
+    var c = s.charAt(pos), m, i, nm, a;
+    if (c === '(') { pos++; a = ex(); if (s.charAt(pos) !== ')') bad(); pos++; return a; }
+    m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(pos));
+    if (m) { pos += m[0].length; var v = parseFloat(m[0]); return function () { return v; }; }
+    for (i = 0; i < FN_NAMES.length; i++) if (s.substr(pos, FN_NAMES[i].length) === FN_NAMES[i]) { nm = FN_NAMES[i]; break; }
+    if (!nm) bad();
+    pos += nm.length;
+    if (nm === 'x') return function (x) { return x; };
+    if (nm === 'pi') return function () { return Math.PI; };
+    if (nm === 'e') return function () { return Math.E; };
+    a = s.charAt(pos) === '(' ? at() : pw();
+    return (function (f, a) { return function (x) { return f(a(x)); }; })(FN_F[nm], a);
+  }
+  if (!s) bad();
+  var f = ex(); if (pos < s.length) bad();
+  return f;
+}
+function fnPlot(src, ox, oy, xr, yr) {
+  var f, out = [], cur = [], N = 600, i, x, y, lim = yr / G + 0.3, py = null;
+  try { f = fnParse(src); } catch (e) { return out; }
+  function flush() { if (cur.length >= 4) out.push(cur); cur = []; py = null; }
+  for (i = 0; i <= N; i++) {
+    x = (-xr + (2 * xr) * i / N) / G;
+    try { y = f(x); } catch (e2) { y = NaN; }
+    if (typeof y !== 'number' || !isFinite(y) || Math.abs(y) > lim || (py !== null && Math.abs(y - py) > lim * 1.2)) { flush(); continue; }
+    cur.push(r2(ox + x * G), r2(oy - y * G)); py = y;
+  }
+  flush();
+  return out;
+}
 function shapeParts(o) {
   if (o._parts) return o._parts;
   var a = o.a, x1 = a[0], y1 = a[1], x2 = a[2], y2 = a[3], parts = [], i, n, L, R, T, B, cx, cy, rx, ry;
@@ -897,9 +958,15 @@ function shapeParts(o) {
     n = 72; var pp = [];
     for (i = 0; i < n; i++) { var t = i / n * Math.PI * 2; pp.push(cx + Math.cos(t) * rx, cy + Math.sin(t) * ry); }
     parts.push({ p: pp, closed: true });
-  } else if (k === 'line' || k === 'nline' || k === 'arrow') {
+  } else if (k === 'line' || k === 'nline' || k === 'arrow' || k === 'ray') {
     var l = dist(x1, y1, x2, y2) || 0.001, ux = (x2 - x1) / l, uy = (y2 - y1) / l;
-    if (k === 'line') {
+    if (k === 'ray') {
+      var e2 = Math.max(1, l * 0.06), dr = Math.max(0.8, w * 1.5), dp = [];
+      for (i = 0; i < 16; i++) { var ta = i / 16 * Math.PI * 2; dp.push(x1 + Math.cos(ta) * dr, y1 + Math.sin(ta) * dr); }
+      parts.push({ p: [x1, y1, x2 + ux * e2, y2 + uy * e2] });
+      parts.push({ p: dp, closed: true, fill: true });
+      fadeDashes(x2 + ux * e2, y2 + uy * e2, ux, uy, w, parts);
+    } else if (k === 'line') {
       var e = Math.max(1, l * 0.06);
       var sx = x1 - ux * e, sy = y1 - uy * e, ex = x2 + ux * e, ey = y2 + uy * e;
       parts.push({ p: [sx, sy, ex, ey] });
@@ -922,6 +989,7 @@ function shapeParts(o) {
     for (i = -xr; i <= xr + 0.001; i += G) { if (Math.abs(i) < 0.01) continue; tp.push([ox + i, oy - tk, ox + i, oy + tk]); }
     for (i = -yr; i <= yr + 0.001; i += G) { if (Math.abs(i) < 0.01) continue; tp.push([ox - tk, oy + i, ox + tk, oy + i]); }
     each(tp, function (q) { parts.push({ p: q, alpha: 0.75, lw: 0.7 }); });
+    if (o.fn) each(fnPlot(o.fn, ox, oy, xr, yr), function (q) { parts.push({ p: q, lw: 1.3 }); });
   }
   o._parts = parts;
   return parts;
@@ -1211,6 +1279,8 @@ function applyAct(a, back) {
     else for (i = a.items.length - 1; i >= 0; i--) objs.splice(Math.min(a.items[i].i, objs.length), 0, a.items[i].o);
   } else if (a.t === 'clear') {
     if (!back) { pg().objs = []; } else { pg().objs = a.objs.slice(); }
+  } else if (a.t === 'fn') {
+    a.o.fn = back ? a.from : a.to; if (!a.o.fn) delete a.o.fn; a.o._parts = null; a.o._bb = null;
   } else if (a.t === 'mov') {
     var sg = back ? -1 : 1; each(a.objs, function (o) { moveObj(o, sg * a.dx, sg * a.dy); });
   }
@@ -1562,9 +1632,38 @@ function showSBar() {
   bar.style.left = clamp(s.x - bw, em, SW - bw - em) + 'px';
   bar.style.top = clamp(s.y + em, em, SH - bh - 8 * em) + 'px';
   bar.style.display = '-webkit-box'; bar.style.display = '-webkit-flex'; bar.style.display = 'flex';
+  if (sel.objs.length === 1 && sel.objs[0].k === 'axes') showFn(sel.objs[0]); else hideFn();
   req(4);
 }
-function hideSBar() { var b = $('sBar'); if (b) b.style.display = 'none'; }
+function hideSBar() { var b = $('sBar'); if (b) b.style.display = 'none'; hideFn(); }
+/* pulsante f(x) accanto al piano cartesiano: scrive la funzione da disegnare */
+var fnTarget = null;
+function showFn(o) {
+  var b = bbox(o), s = toS(b.x + b.w, b.y), e = $('fnB'), bw = 7 * em;
+  fnTarget = o; e.style.display = 'block';
+  e.style.left = clamp(s.x + em, em, SW - bw - em) + 'px'; e.style.top = clamp(s.y, em, SH - 6 * em) + 'px';
+}
+function hideFn() { var e = $('fnB'); if (e) e.style.display = 'none'; }
+function fnSave(clear) {
+  var o = fnTarget, v = clear ? '' : ($('fnIn').value || '').replace(/^\s+|\s+$/g, '');
+  if (!o) return;
+  if (v) { try { fnParse(v); } catch (e) { $('fnE').innerHTML = 'Non capisco la formula: controlla le parentesi e usa x.'; return; } }
+  var from = o.fn || '';
+  closePop($('pFn'));
+  if (v === from) return;
+  o.fn = v; if (!v) delete o.fn; o._parts = null; o._bb = null;
+  pushAct({ t: 'fn', o: o, from: from, to: v }); req(6); showFn(o);
+}
+function initFn() {
+  var b = $('fnB');
+  each(['pointerdown', 'touchstart', 'mousedown'], function (n) { on(b, n, function (e) { e.stopPropagation(); }); });
+  tap(b, function () { if (!fnTarget) return; closeAllPops(); $('fnIn').value = fnTarget.fn || ''; $('fnE').innerHTML = ''; openPop($('pFn'), null, 'center'); setTimeout(function () { try { $('fnIn').focus(); } catch (e) {} }, 50); });
+  tap($('fnOk'), function () { fnSave(false); }); tap($('fnDel'), function () { fnSave(true); }); tap($('fnNo'), function () { closePop($('pFn')); });
+  on($('fnIn'), 'keydown', function (e) { if (e.key === 'Enter') { fnSave(false); e.preventDefault(); } });
+  $('pFn')._modal = true;
+  var h = function (e) { if (!$('fnB').contains(e.target) && !$('pFn').contains(e.target)) hideFn(); };
+  if (w.PointerEvent) d.addEventListener('pointerdown', h, true); else { d.addEventListener('touchstart', h, true); d.addEventListener('mousedown', h, true); }
+}
 function selDelete() {
   if (!sel) return;
   var objs = pg().objs, items = [], i, er = null;
@@ -1593,7 +1692,7 @@ function initSel() {
 }
 
 /* ---- forme ---- */
-var SHAPE_NAMES = { rect: 'rettangolo', square: 'quadrato', para: 'parallelogramma', ellipse: 'ellisse', circle: 'circonferenza', line: 'retta', nline: 'retta dei numeri reali', arrow: 'freccia (vettore)', axes: 'piano cartesiano' };
+var SHAPE_NAMES = { rect: 'rettangolo', square: 'quadrato', para: 'parallelogramma', ellipse: 'ellisse', circle: 'circonferenza', line: 'retta', ray: 'semiretta (dall\'origine verso un punto)', nline: 'retta dei numeri reali', arrow: 'freccia (vettore)', axes: 'piano cartesiano' };
 function snapG(v) { return Math.round(v / G) * G; }
 function buildShapePreview() {
   var a = drag.a, b = drag.b, k = P.shape, c = P.pen.c, wd = r2(Math.max(0.2, PEN_W[P.pen.l]) / zz());
@@ -1621,6 +1720,7 @@ function commitShape() {
   addObjs(list); drag.prev = null; drag.prevTx = null;
   req(6);
   setTool(prevTool);
+  if (o.k === 'axes') showFn(o);
 }
 
 /* ---- salva area ---- */
@@ -1718,7 +1818,7 @@ function initStage() {
   on(stage, 'contextmenu', function (e) { e.preventDefault(); });
   tap($('aOk'), function () { var r = ovl && ovl.area; if (r) saveArea(r); cancelArea(); setTool(prevTool); });
   tap($('aNo'), function () { cancelArea(); setTool(prevTool); });
-  initPlace(); initSel();
+  initPlace(); initSel(); initFn();
 }
 
 /* ================= INTERFACCIA ================= */
@@ -2230,6 +2330,7 @@ function buildHelp() {
 function initKeys() {
   on(d, 'keydown', function (e) {
     var k = e.key || '', c = e.keyCode, mod = e.ctrlKey || e.metaKey;
+    if (e.target && e.target.tagName === 'INPUT' && e.target.type === 'text' && k !== 'Escape') return;   /* si sta scrivendo in un campo */
     if (popStack.indexOf($('kp')) >= 0) {
       var ch = k.length === 1 ? k.toUpperCase() : '';
       if (/^[0-9A-F]$/.test(ch)) { kpKey(ch); e.preventDefault(); return; }
@@ -3643,7 +3744,11 @@ try {
       if (!hadCtl) { hadCtl = true; return; }   /* prima installazione: niente da aggiornare */
       showUpd();
     });
-    var chk = function () { try { if (swReg) swReg.update()['catch'](function () {}); } catch (e) {} };
+    var chk = function () {
+      try { if (swReg) swReg.update()['catch'](function () {}); } catch (e) {}
+      /* controllo indipendente dal service worker: confronta la versione scritta nella pagina in rete con questa */
+      try { fetch('index.html?v=' + now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { var m = /var VERSION = '([^']+)'/.exec(t || ''); if (m && m[1] !== VERSION) showUpd(); }, function () {}); } catch (e) {}
+    };
     on(w, 'load', function () {
       w.navigator.serviceWorker.register('sw.js').then(function (r) { swReg = r; chk(); }, function () {});
       setInterval(chk, 600000);

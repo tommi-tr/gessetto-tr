@@ -21,7 +21,7 @@ Tutto si salva da solo nel browser in uso (pagine, impostazioni, lavagne salvate
 | In alto a sinistra | impostazioni, guida, extra (calcolatrice, scientifica, collega telefono) |
 | In alto a destra | nascondi pulsanti, schermo intero, orologio |
 
-Forme: rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro), retta (con tratteggi sfumati), retta dei numeri reali, vettore, piano cartesiano (dall'origine verso un angolo, tacche allineate ai quadretti, etichette *x* e *y* cancellabili).
+Forme: rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro), retta (con tratteggi sfumati), semiretta (dall'origine verso un punto), retta dei numeri reali, vettore, piano cartesiano (dall'origine verso un angolo, tacche allineate ai quadretti, etichette *x* e *y* cancellabili). Accanto al piano compare il pulsante *f(x)*: scrivi la funzione (es. `x^2-3`, `sin(x)`, `2x+1`) e il piano la disegna; una tacca vale 1. Il pulsante riappare selezionando il piano con lo strumento di selezione, dove si può cambiare o togliere la funzione (annullabile).
 
 Scorciatoie: Ctrl+Z / Ctrl+Y, Pag↑ / Pag↓, Esc, rotellina per scorrere, Ctrl+rotellina per lo zoom.
 
