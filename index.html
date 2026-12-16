@@ -510,7 +510,7 @@ body.phone #ph{display:block}
 <div id="toast"></div>
 <div id="upd"></div>
 <button class="b" id="fnB" aria-label="Scrivi la funzione">f(x)</button>
-<div class="pop" id="pFn"><p class="ttl" style="margin-bottom:.8em">Funzione sul piano</p><div class="fx" style="-webkit-box-align:center;-webkit-align-items:center;align-items:center"><span class="sub" style="margin:0 .6em 0 0">y =</span><input type="text" id="fnIn" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. x^2 - 3   sin(x)   2x+1"></div><p class="sub" id="fnE" style="margin:.6em 0 .2em;min-height:1.3em;color:#ffd54a;font-size:1.4em"></p><p class="sub" style="margin:0 0 1em;font-size:1.25em;opacity:.7">Usa x, + − * / ^ e le funzioni sin, cos, tan, sqrt, abs, ln, log, exp. Una tacca = 1.</p><div class="krow"><button class="k wd" id="fnDel"><span>Togli</span></button><button class="k wd" id="fnNo"><span>Annulla</span></button><button class="k ok" id="fnOk"><span>OK</span></button></div></div>
+<div class="pop" id="pFn"><p class="ttl" style="margin-bottom:.8em">Funzione sul piano</p><div class="fx" style="-webkit-box-align:center;-webkit-align-items:center;align-items:center"><span class="sub" style="margin:0 .6em 0 0">y =</span><input type="text" id="fnIn" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. x^2 - 3  ·  cos(x)  ·  2x+1"></div><div class="krow" id="fnK" style="flex-wrap:wrap;margin:.8em -.3em 0"></div><p class="sub" id="fnE" style="margin:.6em 0 .2em;min-height:1.3em;color:#ffd54a;font-size:1.4em"></p><p class="sub" style="margin:0 0 1em;font-size:1.25em;opacity:.7">Usa x, + − * / ^ e le funzioni sin, cos, tan, asin, acos, atan, sqrt, abs, ln, log, exp, pi (angoli in radianti). Una tacca = 1.</p><div class="krow"><button class="k wd" id="fnDel"><span>Togli</span></button><button class="k wd" id="fnNo"><span>Annulla</span></button><button class="k ok" id="fnOk"><span>OK</span></button></div></div>
 </div>
 
 <div id="ph"></div>
@@ -1655,7 +1655,10 @@ function fnSave(clear) {
   pushAct({ t: 'fn', o: o, from: from, to: v }); req(6); showFn(o);
 }
 function initFn() {
-  var b = $('fnB');
+  var b = $('fnB'), ks = [['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['√', 'sqrt('], ['|x|', 'abs('], ['ln', 'ln('], ['log', 'log('], ['eˣ', 'exp('], ['π', 'pi'], ['x', 'x'], ['x²', '^2'], ['(', '('], [')', ')'], ['^', '^']], kh = '';
+  each(ks, function (k, i) { kh += '<button class="k" data-fk="' + i + '" style="min-width:3.6em;margin:.3em"><span>' + k[0] + '</span></button>'; });
+  $('fnK').innerHTML = kh;
+  each(qa('[data-fk]', $('fnK')), function (bt) { tap(bt, function () { var inp = $('fnIn'), t = ks[+bt.getAttribute('data-fk')][1], a = inp.selectionStart, z = inp.selectionEnd; if (typeof a !== 'number') { a = z = inp.value.length; } inp.value = inp.value.slice(0, a) + t + inp.value.slice(z); try { inp.focus(); inp.setSelectionRange(a + t.length, a + t.length); } catch (e) {} $('fnE').innerHTML = ''; }); });
   each(['pointerdown', 'touchstart', 'mousedown'], function (n) { on(b, n, function (e) { e.stopPropagation(); }); });
   tap(b, function () { if (!fnTarget) return; closeAllPops(); $('fnIn').value = fnTarget.fn || ''; $('fnE').innerHTML = ''; openPop($('pFn'), null, 'center'); setTimeout(function () { try { $('fnIn').focus(); } catch (e) {} }, 50); });
   tap($('fnOk'), function () { fnSave(false); }); tap($('fnDel'), function () { fnSave(true); }); tap($('fnNo'), function () { closePop($('pFn')); });
@@ -2312,7 +2315,8 @@ function buildHelp() {
   h += it('screen', 'Guarda con un codice', '(in Extra) per vedere dal tablet la lavagna di un\'altra aula: scrivi il codice di 6 caratteri.');
   h += it('undo', 'Annulla con tre dita', 'appoggia insieme tre dita (pollice, indice e medio) sulla lavagna: annulla l\'ultima cosa. Con quattro dita ripete. Ogni appoggio vale un passo; compare un anello giallo.');
   h += it('area', 'Salva lavagna', 'trascina un riquadro sull\'area da salvare e conferma.');
-  h += it('shapes', 'Forme', 'rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro), retta, retta dei numeri reali, vettore e piano cartesiano (dall\'origine verso un angolo). Si cancellano anche solo in parte.');
+  h += it('shapes', 'Forme', 'rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro), retta, semiretta (dall\'origine verso un punto), retta dei numeri reali, vettore e piano cartesiano (dall\'origine verso un angolo). Si cancellano anche solo in parte.');
+  h += it('axes', 'Funzione sul piano', 'accanto al piano compare il pulsante f(x) (riappare selezionando il piano): scrivi la formula, per esempio x^2-3, 2x+1 o sin(x), e il piano la disegna; una tacca vale 1. Sotto il campo ci sono i tasti rapidi per sin, cos, tan, radice, valore assoluto, ln, log, e^x e π. "Togli" la rimuove; si può annullare.');
   h += '</div><div class="col"><h2>In alto</h2>';
   h += it('gear', 'Impostazioni', 'colore dello sfondo, colore e spessore di quadretti o righe, pulisci o elimina la pagina.');
   h += it('extra', 'Extra', 'calcolatrice, calcolatrice scientifica, collega telefono.');
