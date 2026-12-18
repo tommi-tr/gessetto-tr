@@ -225,8 +225,37 @@ body.hid #gTR #bHide,body.hid #gTR #bFull{display:-webkit-box;display:-webkit-fl
 #upd{position:fixed;z-index:70;display:none;left:50%;top:1.2em;-webkit-transform:translateX(-50%);transform:translateX(-50%);padding:.7em .8em .7em 1.3em;font-size:1.7em;background:rgba(16,18,28,.97);border:.06em solid #ffd54a;border-radius:.9em;color:#fff;white-space:nowrap}
 #upd span{margin-right:.9em}
 #fnB{position:fixed;z-index:19;display:none;width:auto;min-width:4.4em;padding:0 .8em;font:italic 600 1.9em "Times New Roman",Times,serif;color:#fff}
-#pFn{width:46em;z-index:33}
-#fnIn{display:block;-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0;box-sizing:border-box;font:inherit;font-size:1.9em;color:#fff;background:rgba(255,255,255,.08);border:.1em solid rgba(255,255,255,.3);border-radius:.6em;padding:.35em .6em;outline:none;-webkit-user-select:text;user-select:text}
+#pFn{width:104em;max-width:97%;max-height:96%;overflow:auto;z-index:33;padding:1.2em 1.5em}
+#pFn .hd{margin-bottom:.6em}
+.fnw{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start}
+.fnl{width:25em;-webkit-flex-shrink:0;flex-shrink:0;margin-right:1.4em}
+.fne2{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0}
+.fnr{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:.3em .3em .3em .8em;margin:.3em;border-radius:.9em;border:.1em solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);min-height:3.6em;box-sizing:border-box}
+.fnr.on{border-color:#fff;background:rgba(255,255,255,.2)}
+.fnr i{display:block;width:1.7em;height:1.7em;border-radius:50%;border:.1em solid rgba(255,255,255,.6);margin-right:.8em;-webkit-flex-shrink:0;flex-shrink:0}
+.fnr span{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0;font-size:1.7em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Times New Roman",Times,serif}
+.fnr em{opacity:.5}
+.fnr .fnx{-webkit-box-flex:0;-webkit-flex:none;flex:none;width:2.8em;height:2.8em;margin:0 0 0 .3em;background:rgba(255,255,255,.1)}
+.fnr .fnx svg{width:1.4em;height:1.4em}
+.k.sel{background:rgba(255,255,255,.4);border-color:#fff}
+.k.dis{opacity:.4}
+#pFn .k{height:3.4em}
+#pFn .k.wd span{font-size:1.5em}
+.fnd{position:relative;display:none;height:3.2em;line-height:3.2em;margin:.3em;padding:0 .8em;border-radius:.7em;background:rgba(255,255,255,.08);border:.1em solid rgba(255,255,255,.3);font-size:2.3em;white-space:nowrap;overflow-x:auto;overflow-y:hidden;font-family:"Times New Roman",Times,serif;-webkit-user-select:none;user-select:none;cursor:text}
+.fnd span{display:inline-block}
+.fnd .ph{opacity:.4;font-size:.7em;font-style:italic}
+.fnd .cur{display:inline-block;width:.09em;height:1.15em;margin:0 .03em;vertical-align:middle;background:#fff;-webkit-animation:cb 1s steps(1) infinite;animation:cb 1s steps(1) infinite}
+@-webkit-keyframes cb{50%{opacity:0}}@keyframes cb{50%{opacity:0}}
+#fnLi{display:none;width:calc(100% - .6em);box-sizing:border-box;height:3.2em;margin:.3em;padding:0 .8em;border-radius:.7em;background:rgba(255,255,255,.08);border:.1em solid rgba(255,255,255,.3);font:inherit;font-family:"Courier New",monospace;font-size:2em;color:#fff;outline:none;-webkit-user-select:text;user-select:text}
+.fne{margin:.2em .3em .3em;min-height:1.5em;font-size:1.45em;color:rgba(255,255,255,.65)}
+.fne.ok{color:#8be28b}.fne.bad{color:#ffd54a}
+.fnk{display:-webkit-box;display:-webkit-flex;display:flex}
+.fnk .kl{-webkit-box-flex:1;-webkit-flex:1;flex:1;margin-right:.8em}
+.fnk .kr{-webkit-box-flex:1;-webkit-flex:1;flex:1}
+.fncs{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin:.5em .3em 0}
+.fncs .sub{margin:0 .8em 0 0;font-size:1.5em}
+.fsw{display:block;width:2.9em;height:2.9em;border-radius:50%;box-sizing:border-box;border:.12em solid rgba(255,255,255,.4);margin:0 .6em 0 0;padding:0;-webkit-flex-shrink:0;flex-shrink:0;touch-action:none;-ms-touch-action:none}
+.fsw.on{border-color:#fff;-webkit-box-shadow:0 0 0 .22em rgba(255,255,255,.55);box-shadow:0 0 0 .22em rgba(255,255,255,.55)}
 #upd .b{display:inline-block;width:auto;height:auto;padding:.45em 1em;font:inherit;font-weight:600;color:#fff}
 #toast{position:fixed;z-index:60;display:none;left:50%;bottom:9em;-webkit-transform:translateX(-50%);transform:translateX(-50%);max-width:60em;padding:.9em 1.4em;font-size:1.8em;line-height:1.3;background:rgba(16,18,28,.96);border:.06em solid rgba(255,255,255,.35);border-radius:.8em;color:#fff;text-align:center}
 
@@ -510,7 +539,7 @@ body.phone #ph{display:block}
 <div id="toast"></div>
 <div id="upd"></div>
 <button class="b" id="fnB" aria-label="Scrivi la funzione">f(x)</button>
-<div class="pop" id="pFn"><p class="ttl" style="margin-bottom:.8em">Funzione sul piano</p><div class="fx" style="-webkit-box-align:center;-webkit-align-items:center;align-items:center"><span class="sub" style="margin:0 .6em 0 0">y =</span><input type="text" id="fnIn" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es. x^2 - 3  ·  cos(x)  ·  2x+1"></div><div class="krow" id="fnK" style="flex-wrap:wrap;margin:.8em -.3em 0"></div><p class="sub" id="fnE" style="margin:.6em 0 .2em;min-height:1.3em;color:#ffd54a;font-size:1.4em"></p><p class="sub" style="margin:0 0 1em;font-size:1.25em;opacity:.7">Usa x, + − * / ^ e le funzioni sin, cos, tan, asin, acos, atan, sqrt, abs, ln, log, exp, pi (angoli in radianti). Una tacca = 1.</p><div class="krow"><button class="k wd" id="fnDel"><span>Togli</span></button><button class="k wd" id="fnNo"><span>Annulla</span></button><button class="k ok" id="fnOk"><span>OK</span></button></div></div>
+<div class="pop" id="pFn"></div>
 </div>
 
 <div id="ph"></div>
@@ -518,7 +547,7 @@ body.phone #ph{display:block}
 <script>
 (function () {
 'use strict';
-var VERSION = '1.2.0';
+var VERSION = '1.3.0';
 var REPO = 'https://github.com/tommi-tr/gessetto-tr';
 /* Indirizzo pubblico del sito (Vercel): serve al telefono quando la lavagna gira da chiavetta USB. */
 var SITE_URL = 'https://gessettotr.vercel.app/';
@@ -890,8 +919,109 @@ function fadeDashes(px, py, ux, uy, w, out) {
 /* ---- funzioni sul piano cartesiano: analisi del testo (senza eval) e tracciato ---- */
 var FN_NAMES = ['asin', 'acos', 'atan', 'sqrt', 'sin', 'cos', 'tan', 'abs', 'exp', 'log', 'ln', 'pi', 'x', 'e'];
 var FN_F = { asin: Math.asin, acos: Math.acos, atan: Math.atan, sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, abs: Math.abs, exp: Math.exp, ln: Math.log, log: function (v) { return Math.log(v) / Math.LN10; } };
+/* testo -> forma semplice: accetta anche i simboli della calcolatrice (√ ² ÷ × π sin⁻¹ |x|) */
+function fnNorm(src) {
+  var s = String(src).toLowerCase().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/sin⁻¹/g, 'asin').replace(/cos⁻¹/g, 'acos').replace(/tan⁻¹/g, 'atan').replace(/⁻¹/g, '^(-1)').replace(/²/g, '^2').replace(/³/g, '^3').replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/,/g, '.').replace(/\s+/g, '').replace(/^(y|f\(x\))=/, '');
+  var o = '', op = false, i, c;
+  for (i = 0; i < s.length; i++) { c = s.charAt(i); if (c === '|') { o += op ? ')' : 'abs('; op = !op; } else o += c; }
+  return o;
+}
+/* LaTeX -> forma semplice (\frac{a}{b}, \sqrt{x}, \sqrt[n]{x}, x^{2}, \sin(x), \pi, \cdot, \left|x\right| ...) */
+function lxPlain(src) {
+  var s = String(src).replace(/\$/g, '').replace(/\\[()\[\]]/g, '').replace(/\\(left|right|displaystyle|bigl|bigr|Bigl|Bigr|big|Big)(?![a-zA-Z])/g, '').replace(/\\(lvert|rvert|vert)(?![a-zA-Z])/g, '|').replace(/\\[,;:! ]/g, '').replace(/\\[dt]frac(?![a-zA-Z])/g, '\\frac');
+  var CMD = { pi: 'pi', cdot: '*', times: '*', ast: '*', div: '/', sin: 'sin', cos: 'cos', tan: 'tan', ln: 'ln', log: 'log', exp: 'exp', arcsin: 'asin', arccos: 'acos', arctan: 'atan' };
+  function unw(a) {   /* toglie le parentesi esterne di un gruppo {...} gia' convertito */
+    if (a.charAt(0) !== '(' || a.charAt(a.length - 1) !== ')') return a;
+    var d = 0, k; for (k = 0; k < a.length; k++) { if (a.charAt(k) === '(') d++; else if (a.charAt(k) === ')') { d--; if (!d && k < a.length - 1) return a; } }
+    return a.slice(1, -1);
+  }
+  function conv(t) {
+    var i = 0, out = '', bar = false, ch;
+    function atom() {
+      var c, m, d, j, inner, a, b, n;
+      while (t.charAt(i) === ' ') i++;
+      c = t.charAt(i);
+      if (c === '{') {
+        d = 1; j = i + 1;
+        while (j < t.length && d) { if (t.charAt(j) === '{') d++; else if (t.charAt(j) === '}') d--; j++; }
+        inner = t.slice(i + 1, d ? j : j - 1); i = j; return '(' + conv(inner) + ')';
+      }
+      if (c === '\\') {
+        m = /^\\([a-zA-Z]+)/.exec(t.slice(i));
+        if (!m) { i += 2; return t.charAt(i - 1); }
+        i += m[0].length; n = m[1];
+        if (n === 'frac') { a = unw(atom()); b = unw(atom()); return '((' + a + ')/(' + b + '))'; }
+        if (n === 'sqrt') {
+          var nn = null;
+          if (t.charAt(i) === '[') { j = t.indexOf(']', i); if (j > 0) { nn = conv(t.slice(i + 1, j)); i = j + 1; } }
+          a = unw(atom()); return nn ? '((' + a + ')^(1/(' + nn + ')))' : 'sqrt(' + a + ')';
+        }
+        if (n === 'operatorname' || n === 'mathrm' || n === 'text' || n === 'mathit') { a = atom(); return a.replace(/^\(|\)$/g, ''); }
+        if (CMD.hasOwnProperty(n)) return CMD[n];
+        return '\\' + n;   /* comando che non conosciamo: la formula non verra' capita */
+      }
+      i++; return c;
+    }
+    while (i < t.length) {
+      ch = t.charAt(i);
+      if (ch === '^') { i++; out += '^' + atom(); }
+      else if (ch === '_') { i++; atom(); }
+      else if (ch === '|') { i++; out += bar ? ')' : 'abs('; bar = !bar; }
+      else out += atom();
+    }
+    return out;
+  }
+  return conv(s);
+}
+/* forma semplice -> LaTeX (per passare dalla scrittura "calcolatrice" a quella LaTeX) */
+function plainToLx(src) {
+  var s = fnNorm(src), out = '', st = [], i = 0, m, c, rest, n;
+  while (i < s.length) {
+    rest = s.slice(i); c = s.charAt(i);
+    if ((m = /^(asin|acos|atan|sqrt|sin|cos|tan|abs|exp|log|ln)\(/.exec(rest))) {
+      n = m[1]; i += m[0].length;
+      if (n === 'sqrt') { out += '\\sqrt{'; st.push('}'); }
+      else if (n === 'abs') { out += '\\left|'; st.push('\\right|'); }
+      else if (n === 'exp') { out += 'e^{'; st.push('}'); }
+      else { out += '\\' + ({ asin: 'arcsin', acos: 'arccos', atan: 'arctan' }[n] || n) + '('; st.push(')'); }
+      continue;
+    }
+    if (rest.indexOf('pi') === 0) { out += '\\pi '; i += 2; continue; }
+    if (c === '(') { out += '('; st.push(')'); i++; continue; }
+    if (c === ')') { out += st.length ? st.pop() : ')'; i++; continue; }
+    if (c === '^') {
+      i++;
+      if (s.charAt(i) === '(') { out += '^{'; st.push('}'); i++; continue; }
+      m = /^-?[0-9.]+|^-?[xe]/.exec(s.slice(i));
+      if (m) { out += '^{' + m[0] + '}'; i += m[0].length; } else out += '^';
+      continue;
+    }
+    if (c === '*') { out += '\\cdot '; i++; continue; }
+    out += c; i++;
+  }
+  while (st.length) out += st.pop();
+  return out;
+}
+/* testo -> gettoni della calcolatrice [[come si vede, valore], ...] */
+var FN_DSP = { sqrt: '√', asin: 'sin⁻¹', acos: 'cos⁻¹', atan: 'tan⁻¹', pi: 'π' };
+function fnTokens(src) {
+  var s = fnNorm(src), out = [], pos = 0, m, i, nm, c, D = { '*': '×', '/': '÷', '-': '−', '.': ',' };
+  while (pos < s.length) {
+    m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(pos));
+    if (m) { for (i = 0; i < m[0].length; i++) { c = m[0].charAt(i); out.push([D[c] || c, c]); } pos += m[0].length; continue; }
+    nm = null; for (i = 0; i < FN_NAMES.length; i++) if (s.substr(pos, FN_NAMES[i].length) === FN_NAMES[i]) { nm = FN_NAMES[i]; break; }
+    if (nm) {
+      pos += nm.length;
+      if (nm !== 'pi' && nm !== 'x' && nm !== 'e' && s.charAt(pos) === '(') { pos++; out.push([(FN_DSP[nm] || nm) + '(', nm + '(']); }
+      else out.push([FN_DSP[nm] || nm, nm]);
+      continue;
+    }
+    c = s.charAt(pos++); out.push([D[c] || c, c]);
+  }
+  return out;
+}
 function fnParse(src) {
-  var s = String(src).toLowerCase().replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/π/g, 'pi').replace(/,/g, '.').replace(/\s+/g, '').replace(/^(y|f\(x\))=/, '');
+  var s = fnNorm(src);
   var pos = 0;
   function bad() { throw new Error('fn'); }
   function ex() {
@@ -912,7 +1042,7 @@ function fnParse(src) {
   function pw() { var a = at(), b; if (s.charAt(pos) === '^') { pos++; b = un(); return (function (a, b) { return function (x) { return Math.pow(a(x), b(x)); }; })(a, b); } return a; }
   function at() {
     var c = s.charAt(pos), m, i, nm, a;
-    if (c === '(') { pos++; a = ex(); if (s.charAt(pos) !== ')') bad(); pos++; return a; }
+    if (c === '(') { pos++; a = ex(); if (s.charAt(pos) === ')') pos++; else if (pos < s.length) bad(); return a; }
     m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(pos));
     if (m) { pos += m[0].length; var v = parseFloat(m[0]); return function () { return v; }; }
     for (i = 0; i < FN_NAMES.length; i++) if (s.substr(pos, FN_NAMES[i].length) === FN_NAMES[i]) { nm = FN_NAMES[i]; break; }
@@ -928,6 +1058,7 @@ function fnParse(src) {
   var f = ex(); if (pos < s.length) bad();
   return f;
 }
+function fnList(o) { return o.fns ? o.fns : (o.fn ? [{ s: o.fn }] : []); }
 function fnPlot(src, ox, oy, xr, yr) {
   var f, out = [], cur = [], N = 600, i, x, y, lim = yr / G + 0.3, py = null;
   try { f = fnParse(src); } catch (e) { return out; }
@@ -989,7 +1120,7 @@ function shapeParts(o) {
     for (i = -xr; i <= xr + 0.001; i += G) { if (Math.abs(i) < 0.01) continue; tp.push([ox + i, oy - tk, ox + i, oy + tk]); }
     for (i = -yr; i <= yr + 0.001; i += G) { if (Math.abs(i) < 0.01) continue; tp.push([ox - tk, oy + i, ox + tk, oy + i]); }
     each(tp, function (q) { parts.push({ p: q, alpha: 0.75, lw: 0.7 }); });
-    if (o.fn) each(fnPlot(o.fn, ox, oy, xr, yr), function (q) { parts.push({ p: q, lw: 1.3 }); });
+    each(fnList(o), function (f) { each(fnPlot(f.s, ox, oy, xr, yr), function (q) { parts.push({ p: q, lw: 1.3, col: f.c }); }); });
   }
   o._parts = parts;
   return parts;
@@ -1082,9 +1213,10 @@ function drawText(ctx, o) {
 }
 function drawShape(ctx, o) {
   var parts = shapeParts(o);
-  ctx.strokeStyle = o.c; ctx.fillStyle = o.c; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   each(parts, function (q) {
     var p = q.p, i;
+    ctx.strokeStyle = q.col || o.c; ctx.fillStyle = q.col || o.c;
     ctx.globalAlpha = q.alpha === undefined ? 1 : q.alpha;
     ctx.lineWidth = o.w * (q.lw || 1);
     ctx.beginPath(); ctx.moveTo(p[0], p[1]);
@@ -1280,7 +1412,7 @@ function applyAct(a, back) {
   } else if (a.t === 'clear') {
     if (!back) { pg().objs = []; } else { pg().objs = a.objs.slice(); }
   } else if (a.t === 'fn') {
-    a.o.fn = back ? a.from : a.to; if (!a.o.fn) delete a.o.fn; a.o._parts = null; a.o._bb = null;
+    fnApply(a.o, back ? a.from : a.to);
   } else if (a.t === 'mov') {
     var sg = back ? -1 : 1; each(a.objs, function (o) { moveObj(o, sg * a.dx, sg * a.dy); });
   }
@@ -1391,7 +1523,7 @@ function stageMove(list) {
 }
 function stageUp(p, e, c) { stageUp0(p, e, c); if (Perf.on) perfEnd(); }
 
-var prevTool = 'pen', stagePtr = null, pinchBlock = false, wandBlock = false;
+var prevTool = 'pen', stagePtr = null, pinchBlock = false, wandBlock = false, wandUntil = 0, wandCnt = function () { return 0; };
 function setTool(t) {
   if (t !== 'area') cancelArea();
   if (t !== 'shape' && t !== 'area' && t !== 'sel' && t !== 'hand') prevTool = t;
@@ -1424,7 +1556,8 @@ function stageDown0(p, e) {
   if (!loaded) return false;
   closeAllPops();
   var wp = toW(p.x, p.y), t = P.tool;
-  if (pinchBlock || wandBlock) return false;
+  if (pinchBlock || wandBlock || now() < wandUntil) return false;
+  if (p.type === 'touch' && wandCnt() >= 2) return false;   /* due dita gia' appoggiate: sta nascendo il gesto a tre dita, niente segni */
   var z = zz();
   if (P.palm !== false && p.type !== 'pen' && p.type !== 'mouse' && p.cs >= palmMin() && (t === 'pen' || t === 'hi' || t === 'er' || t === 'se')) {
     var pcm = pxCm(), pd = clamp(p.cs * 1.05, 4 * pcm, 24 * pcm), pw = pd / em / z;
@@ -1644,28 +1777,246 @@ function showFn(o) {
   e.style.left = clamp(s.x + em, em, SW - bw - em) + 'px'; e.style.top = clamp(s.y, em, SH - 6 * em) + 'px';
 }
 function hideFn() { var e = $('fnB'); if (e) e.style.display = 'none'; }
-function fnSave(clear) {
-  var o = fnTarget, v = clear ? '' : ($('fnIn').value || '').replace(/^\s+|\s+$/g, '');
-  if (!o) return;
-  if (v) { try { fnParse(v); } catch (e) { $('fnE').innerHTML = 'Non capisco la formula: controlla le parentesi e usa x.'; return; } }
-  var from = o.fn || '';
+/* ---- editor delle funzioni: piu' funzioni sullo stesso piano, ognuna col suo colore;
+   si scrivono con la tastiera "calcolatrice" (formula in una riga, come sul display) oppure in LaTeX ---- */
+var FN_COLS = ['#ef4444', '#3b82f6', '#22c55e', '#facc15', '#f97316', '#a855f7', '#22d3ee', '#ffffff', '#111111'];
+var FN_MAX = 8;
+var fe = null, fnLastMode = 'c';
+function plainOf(f) {
+  if (f.m === 'l') return lxPlain(f.l || '');
+  var s = ''; each(f.t || [], function (k) { s += k[1]; }); return s;
+}
+function fnLabel(f) { if (f.m === 'l') return f.l || ''; var s = ''; each(f.t || [], function (k) { s += k[0]; }); return s; }
+function fnDraft(f, o) {
+  var m = f.m === 'l' ? 'l' : 'c';
+  return { m: m, c: f.c || o.c, t: m === 'c' ? (f.e && f.e.length && typeof f.e !== 'string' ? JSON.parse(JSON.stringify(f.e)) : fnTokens(f.s || '')) : [], l: m === 'l' ? String(f.e || '') : '', pos: 0 };
+}
+function fnNewDraft() {
+  var used = {}, c = null, i; each(fe.list, function (f) { used[f.c] = 1; });
+  for (i = 0; i < FN_COLS.length; i++) if (!used[FN_COLS[i]]) { c = FN_COLS[i]; break; }
+  return { m: fnLastMode, c: c || FN_COLS[fe.list.length % FN_COLS.length], t: [], l: '', pos: 0 };
+}
+function fnSave() {
+  var o = fnTarget, out = [], bad = -1, i, f, s;
+  if (!o || !fe) return;
+  for (i = 0; i < fe.list.length; i++) {
+    f = fe.list[i]; s = plainOf(f);
+    if (!/\S/.test(s)) continue;
+    try { fnParse(s); } catch (e) { bad = i; break; }
+    out.push({ s: s, c: f.c, m: f.m, e: f.m === 'l' ? f.l : JSON.parse(JSON.stringify(f.t)) });
+  }
+  if (bad >= 0) { fe.cur = bad; ceRender(); $('fnE').className = 'fne bad'; $('fnE').innerHTML = 'Non capisco questa formula: controlla parentesi e simboli.'; return; }
+  var from = o.fns ? JSON.parse(JSON.stringify(o.fns)) : (o.fn ? [{ s: o.fn, m: 'c', e: fnTokens(o.fn) }] : null);
+  if (!from && !out.length) { closePop($('pFn')); return; }
+  if (JSON.stringify(from || []) === JSON.stringify(out)) { closePop($('pFn')); return; }
   closePop($('pFn'));
-  if (v === from) return;
-  o.fn = v; if (!v) delete o.fn; o._parts = null; o._bb = null;
-  pushAct({ t: 'fn', o: o, from: from, to: v }); req(6); showFn(o);
+  fnApply(o, out.length ? out : null);
+  pushAct({ t: 'fn', o: o, from: from, to: out.length ? JSON.parse(JSON.stringify(out)) : null }); req(6); showFn(o);
+}
+function fnApply(o, list) {
+  if (list && list.length) o.fns = JSON.parse(JSON.stringify(list)); else delete o.fns;
+  delete o.fn; o._parts = null; o._bb = null;
+}
+/* tasti: [id, scritta, classe, gettoni "calcolatrice", cursore dopo N gettoni, testo LaTeX con § = cursore] */
+function fnKeyDefs() {
+  function T(a, b) { return [a, b]; }
+  var P_ = [T('(', '('), T(')', ')')];
+  function F(d0, v) { return [T(d0 + '(', v + '('), T(')', ')')]; }
+  return {
+    x: ['x', '', 0, [T('x', 'x')], 0, 'x'], pi: ['π', 'fn', 0, [T('π', 'pi')], 0, '\\pi '], e: ['e', 'fn', 0, [T('e', 'e')], 0, 'e'],
+    frac: ['a⁄b', 'fn', 0, [T('(', '('), T(')', ')'), T('÷', '/'), T('(', '('), T(')', ')')], 1, '\\frac{§}{}'],
+    sin: ['sin', 'fn', 0, F('sin', 'sin'), 1, '\\sin(§)'], cos: ['cos', 'fn', 0, F('cos', 'cos'), 1, '\\cos(§)'], tan: ['tan', 'fn', 0, F('tan', 'tan'), 1, '\\tan(§)'],
+    sqrt: ['√', 'fn', 0, F('√', 'sqrt'), 1, '\\sqrt{§}'],
+    asin: ['sin⁻¹', 'fn', 0, F('sin⁻¹', 'asin'), 1, '\\arcsin(§)'], acos: ['cos⁻¹', 'fn', 0, F('cos⁻¹', 'acos'), 1, '\\arccos(§)'], atan: ['tan⁻¹', 'fn', 0, F('tan⁻¹', 'atan'), 1, '\\arctan(§)'],
+    abs: ['|x|', 'fn', 0, F('abs', 'abs'), 1, '\\left|§\\right|'],
+    sq: ['x²', 'fn', 0, [T('²', '^2')], 0, '^{2}'], cube: ['x³', 'fn', 0, [T('³', '^3')], 0, '^{3}'],
+    pow: ['xʸ', 'fn', 0, [T('^(', '^('), T(')', ')')], 1, '^{§}'], inv: ['x⁻¹', 'fn', 0, [T('⁻¹', '^(-1)')], 0, '^{-1}'],
+    ln: ['ln', 'fn', 0, F('ln', 'ln'), 1, '\\ln(§)'], log: ['log', 'fn', 0, F('log', 'log'), 1, '\\log(§)'],
+    exp: ['eˣ', 'fn', 0, [T('e^(', 'exp('), T(')', ')')], 1, 'e^{§}'], ten: ['10ˣ', 'fn', 0, [T('10^(', '10^('), T(')', ')')], 1, '10^{§}'],
+    lp: ['(', 'fn', 0, [T('(', '(')], 0, '('], rp: [')', 'fn', 0, [T(')', ')')], 0, ')'],
+    '7': ['7', '', 0, [T('7', '7')], 0, '7'], '8': ['8', '', 0, [T('8', '8')], 0, '8'], '9': ['9', '', 0, [T('9', '9')], 0, '9'],
+    '4': ['4', '', 0, [T('4', '4')], 0, '4'], '5': ['5', '', 0, [T('5', '5')], 0, '5'], '6': ['6', '', 0, [T('6', '6')], 0, '6'],
+    '1': ['1', '', 0, [T('1', '1')], 0, '1'], '2': ['2', '', 0, [T('2', '2')], 0, '2'], '3': ['3', '', 0, [T('3', '3')], 0, '3'], '0': ['0', '', 0, [T('0', '0')], 0, '0'],
+    dot: [',', '', 0, [T(',', '.')], 0, '.'],
+    div: ['÷', 'op', 0, [T('÷', '/')], 0, '\\div '], mul: ['×', 'op', 0, [T('×', '*')], 0, '\\cdot '], sub: ['−', 'op', 0, [T('−', '-')], 0, '-'], add: ['+', 'op', 0, [T('+', '+')], 0, '+']
+  };
+}
+var FN_KEYS = fnKeyDefs();
+var FN_LAYOUT_L = [['x', 'pi', 'e', 'frac'], ['sin', 'cos', 'tan', 'sqrt'], ['asin', 'acos', 'atan', 'abs'], ['sq', 'cube', 'pow', 'inv'], ['ln', 'log', 'exp', 'ten']];
+var FN_LAYOUT_R = [['lp', 'rp', 'left', 'right'], ['7', '8', '9', 'div'], ['4', '5', '6', 'mul'], ['1', '2', '3', 'sub'], ['0', 'dot', 'add', 'bk']];
+function ceEntry() { return fe.list[fe.cur]; }
+function ceCheck() {
+  var f = ceEntry(), s = plainOf(f), m = $('fnE');
+  if (!/\S/.test(s)) { m.className = 'fne'; m.innerHTML = 'Scrivi la formula con i tasti: x è la variabile, una tacca = 1, angoli in radianti.'; return; }
+  try { fnParse(s); m.className = 'fne ok'; m.innerHTML = 'Formula valida ✓'; } catch (e) { m.className = 'fne bad'; m.innerHTML = 'Non capisco ancora la formula (controlla parentesi e simboli).'; }
+}
+function ceRender() {
+  var f = ceEntry(), h = '', el = $('fnCd'), li = $('fnLi'), i;
+  tglCls($('fnMc'), 'sel', f.m === 'c'); tglCls($('fnMl'), 'sel', f.m === 'l');
+  el.style.display = f.m === 'c' ? 'block' : 'none'; li.style.display = f.m === 'l' ? 'block' : 'none';
+  if (f.m === 'c') {
+    if (!f.t.length) h = '<b class="cur"></b><i class="ph">es.  x² − 3  ·  cos(x)  ·  2x + 1</i>';
+    else {
+      for (i = 0; i < f.t.length; i++) { if (i === f.pos) h += '<b class="cur"></b>'; h += '<span data-i="' + i + '">' + esc(f.t[i][0]) + '</span>'; }
+      if (f.pos >= f.t.length) h += '<b class="cur"></b>';
+    }
+    el.innerHTML = h;
+    var c = qa('.cur', el)[0];
+    if (c) { if (c.offsetLeft > el.scrollLeft + el.clientWidth - 60) el.scrollLeft = c.offsetLeft - el.clientWidth + 80; else if (c.offsetLeft < el.scrollLeft) el.scrollLeft = Math.max(0, c.offsetLeft - 30); }
+  } else if (li.value !== f.l) li.value = f.l;
+  var lh = '';
+  each(fe.list, function (g, j) {
+    lh += '<div class="fnr' + (j === fe.cur ? ' on' : '') + '" data-i="' + j + '"><i style="background:' + g.c + '"></i><span>' + (fnLabel(g) ? esc(fnLabel(g)) : '<em>vuota</em>') + '</span><button class="k fnx" data-x="' + j + '" aria-label="Elimina">' + svg('close') + '</button></div>';
+  });
+  $('fnLs').innerHTML = lh;
+  each(qa('.fnr', $('fnLs')), function (r) {
+    tap(r, function (e) {
+      var t = e && e.target; while (t && t !== r) { if (hasCls(t, 'fnx')) return; t = t.parentNode; }
+      fe.cur = +r.getAttribute('data-i'); ceRender();
+    });
+  });
+  each(qa('.fnx', $('fnLs')), function (b) {
+    tap(b, function () {
+      var j = +b.getAttribute('data-x'); fe.list.splice(j, 1);
+      if (!fe.list.length) fe.list.push(fnNewDraft());
+      fe.cur = Math.min(fe.cur, fe.list.length - 1); ceRender();
+    });
+  });
+  each(qa('.fsw', $('fnCs')), function (b) { tglCls(b, 'on', b.getAttribute('data-c') === f.c); });
+  tglCls($('fnAdd'), 'dis', fe.list.length >= FN_MAX);
+  ceCheck();
+}
+function ceKey(id) {
+  var f = ceEntry(), kd = FN_KEYS[id], i, li = $('fnLi');
+  if (f.m === 'c') {
+    if (id === 'left') { if (f.pos > 0) f.pos--; }
+    else if (id === 'right') { if (f.pos < f.t.length) f.pos++; }
+    else if (id === 'bk') {
+      if (f.pos > 0) {
+        var tk = f.t[f.pos - 1]; f.t.splice(f.pos - 1, 1); f.pos--;
+        if (/\($/.test(tk[1])) {   /* tolto "sin(": toglie anche la sua parentesi di chiusura */
+          var dp = 1; for (i = f.pos; i < f.t.length; i++) { if (/\($/.test(f.t[i][1])) dp++; else if (f.t[i][1] === ')') { dp--; if (!dp) { f.t.splice(i, 1); break; } } }
+        }
+      }
+    } else if (id === 'rp' && f.pos < f.t.length && f.t[f.pos][1] === ')') { f.pos++; }   /* ")" davanti a una parentesi gia' chiusa: ci passa sopra */
+    else if (kd) {
+      var ts = kd[3], cp = kd[4] || ts.length, args = [f.pos, 0], j;
+      for (j = 0; j < ts.length; j++) args.push([ts[j][0], ts[j][1]]);
+      if (id === 'rp') { args = [f.pos, 0, [')', ')']]; cp = 1; }
+      Array.prototype.splice.apply(f.t, args); f.pos += cp;
+    }
+  } else {
+    var a = li.selectionStart, z = li.selectionEnd, v = li.value, np;
+    if (typeof a !== 'number') { a = z = v.length; }
+    if (id === 'left') np = Math.max(0, a - 1);
+    else if (id === 'right') np = Math.min(v.length, z + 1);
+    else if (id === 'bk') { if (a === z && a > 0) a--; li.value = v.slice(0, a) + v.slice(z); np = a; }
+    else if (kd) { var tpl = kd[5], k = tpl.indexOf('§'), t = tpl.replace('§', ''); li.value = v.slice(0, a) + t + v.slice(z); np = a + (k < 0 ? t.length : k); }
+    f.l = li.value;
+    try { li.focus(); li.setSelectionRange(np, np); } catch (e) {}
+  }
+  ceRender();
+}
+function ceInsertText(txt) {
+  var f = ceEntry(), li = $('fnLi');
+  if (!txt) return;
+  txt = String(txt).replace(/^\s+|\s+$/g, '');
+  if (f.m === 'c') {
+    var ts = fnTokens(/\\/.test(txt) ? lxPlain(txt) : txt), args = [f.pos, 0]; each(ts, function (k) { args.push(k); });
+    Array.prototype.splice.apply(f.t, args); f.pos += ts.length;
+  } else {
+    var a = li.selectionStart, z = li.selectionEnd; if (typeof a !== 'number') { a = z = li.value.length; }
+    li.value = li.value.slice(0, a) + txt + li.value.slice(z); f.l = li.value;
+    try { li.focus(); li.setSelectionRange(a + txt.length, a + txt.length); } catch (e) {}
+  }
+  ceRender();
+}
+function ceMode(m) {
+  var f = ceEntry(); if (f.m === m) return;
+  var s = plainOf(f), ok = /\S/.test(s);
+  if (ok) { try { fnParse(s); } catch (e) { ok = false; } }
+  fnLastMode = m;
+  if (ok) {
+    if (m === 'l') f.l = plainToLx(s); else { f.t = fnTokens(s); f.pos = f.t.length; }   /* la formula resta la stessa nell'altra scrittura */
+  }
+  f.m = m; ceRender();
+  if (m === 'l') { try { $('fnLi').focus(); } catch (e) {} }
+}
+function ceKeyDown(e) {
+  var f, k = e.key || '', map = { '*': 'mul', '/': 'div', '+': 'add', '-': 'sub', ',': 'dot', '.': 'dot', '(': 'lp', ')': 'rp', '^': 'pow', x: 'x', X: 'x', e: 'e', E: 'e' };
+  if (!fe || popStack.indexOf($('pFn')) < 0 || e.ctrlKey || e.metaKey || e.altKey) return;
+  f = ceEntry();
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) { if (k === 'Enter') { fnSave(); e.preventDefault(); } return; }
+  if (f.m !== 'c') return;
+  var id = /^[0-9]$/.test(k) ? k : map[k];
+  if (k === 'Backspace') id = 'bk'; else if (k === 'ArrowLeft') id = 'left'; else if (k === 'ArrowRight') id = 'right';
+  else if (k === 'Enter') { fnSave(); e.preventDefault(); return; }
+  else if (k === 'Delete') { f.t = []; f.pos = 0; ceRender(); e.preventDefault(); return; }
+  if (!id) return;
+  e.preventDefault(); ceKey(id);
+}
+function fnOpen() {
+  var o = fnTarget; if (!o) return;
+  closeAllPops();
+  var src = o.fns ? o.fns : (o.fn ? [{ s: o.fn, m: 'c' }] : []);
+  fe = { list: [], cur: 0 };
+  each(src, function (f) { fe.list.push(fnDraft(f, o)); });
+  if (!fe.list.length) fe.list.push(fnNewDraft());
+  each(fe.list, function (f) { f.pos = f.t.length; });
+  ceRender();
+  openPop($('pFn'), null, 'center');
+  setTimeout(function () { try { if (ceEntry().m === 'l') $('fnLi').focus(); } catch (e) {} }, 60);
 }
 function initFn() {
-  var b = $('fnB'), ks = [['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['√', 'sqrt('], ['|x|', 'abs('], ['ln', 'ln('], ['log', 'log('], ['eˣ', 'exp('], ['π', 'pi'], ['x', 'x'], ['x²', '^2'], ['(', '('], [')', ')'], ['^', '^']], kh = '';
-  each(ks, function (k, i) { kh += '<button class="k" data-fk="' + i + '" style="min-width:3.6em;margin:.3em"><span>' + k[0] + '</span></button>'; });
-  $('fnK').innerHTML = kh;
-  each(qa('[data-fk]', $('fnK')), function (bt) { tap(bt, function () { var inp = $('fnIn'), t = ks[+bt.getAttribute('data-fk')][1], a = inp.selectionStart, z = inp.selectionEnd; if (typeof a !== 'number') { a = z = inp.value.length; } inp.value = inp.value.slice(0, a) + t + inp.value.slice(z); try { inp.focus(); inp.setSelectionRange(a + t.length, a + t.length); } catch (e) {} $('fnE').innerHTML = ''; }); });
+  var b = $('fnB'), p = $('pFn'), h = '';
+  function keyHtml(id) {
+    var kd = FN_KEYS[id];
+    if (id === 'left') return '<button class="k fn" data-fk="left"><span>◀</span></button>';
+    if (id === 'right') return '<button class="k fn" data-fk="right"><span>▶</span></button>';
+    if (id === 'bk') return '<button class="k fn" data-fk="bk">' + svg('back') + '</button>';
+    return '<button class="k ' + kd[1] + '" data-fk="' + id + '"><span>' + kd[0] + '</span></button>';
+  }
+  function block(rows) { var s = ''; each(rows, function (r) { s += '<div class="krow">'; each(r, function (id) { s += keyHtml(id); }); s += '</div>'; }); return s; }
+  h += '<div class="hd"><p class="ttl">Funzioni sul piano</p><button class="b" id="fnX" data-ic="close" aria-label="Chiudi"></button></div>';
+  h += '<div class="fnw"><div class="fnl"><div id="fnLs"></div><button class="k wd" id="fnAdd"><span>+ Aggiungi funzione</span></button></div>';
+  h += '<div class="fne2"><div class="krow"><button class="k wd" id="fnMc"><span>Calcolatrice</span></button><button class="k wd" id="fnMl"><span>LaTeX</span></button><button class="k wd" id="fnPs"><span>Incolla</span></button><button class="k wd" id="fnAc"><span>Cancella tutto</span></button></div>';
+  h += '<div class="fnd" id="fnCd"></div><input type="text" id="fnLi" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="es.  \\frac{x^{2}}{2} - \\sqrt{x}  ·  \\sin(x)">';
+  h += '<p class="fne" id="fnE"></p>';
+  h += '<div class="fnk"><div class="kl">' + block(FN_LAYOUT_L) + '</div><div class="kr">' + block(FN_LAYOUT_R) + '</div></div>';
+  h += '<div class="fncs" id="fnCs"><span class="sub">Colore</span>';
+  each(FN_COLS, function (c) { h += '<button class="fsw" data-c="' + c + '" style="background:' + c + '" aria-label="Colore"></button>'; });
+  h += '</div></div></div>';
+  h += '<div class="krow" style="margin-top:.8em"><button class="k wd" id="fnNo"><span>Annulla</span></button><button class="k ok" id="fnOk"><span>OK</span></button></div>';
+  p.innerHTML = h; paintIcons(p);
+  each(qa('[data-fk]', p), function (bt) { tap(bt, function () { ceKey(bt.getAttribute('data-fk')); }); });
+  each(qa('.fsw', p), function (bt) { tap(bt, function () { ceEntry().c = bt.getAttribute('data-c'); ceRender(); }); });
+  tap($('fnAdd'), function () { if (fe.list.length >= FN_MAX) { toast('Al massimo ' + FN_MAX + ' funzioni sullo stesso piano.', 2200); return; } fe.list.push(fnNewDraft()); fe.cur = fe.list.length - 1; ceRender(); });
+  tap($('fnMc'), function () { ceMode('c'); }); tap($('fnMl'), function () { ceMode('l'); });
+  tap($('fnAc'), function () { var f = ceEntry(); f.t = []; f.pos = 0; f.l = ''; $('fnLi').value = ''; ceRender(); });
+  tap($('fnPs'), function () {
+    var cb = w.navigator && w.navigator.clipboard;
+    if (cb && cb.readText) cb.readText().then(function (t) { ceInsertText(t); }, function () { toast('Per incollare usa Ctrl+V (o tieni premuto nel campo LaTeX).', 3000); });
+    else toast('Per incollare usa Ctrl+V (o tieni premuto nel campo LaTeX).', 3000);
+  });
+  on($('fnLi'), 'input', function () { ceEntry().l = this.value; ceRender(); });
+  on($('fnCd'), 'click', function (e) {
+    var t = e.target, f = ceEntry(); if (!f) return;
+    if (t && t.getAttribute && t.getAttribute('data-i') !== null) { var i = +t.getAttribute('data-i'); f.pos = (e.offsetX > t.offsetWidth / 2) ? i + 1 : i; } else f.pos = f.t.length;
+    ceRender();
+  });
+  tap($('fnOk'), function () { fnSave(); }); tap($('fnNo'), function () { closePop(p); }); tap($('fnX'), function () { closePop(p); });
+  on(d, 'keydown', ceKeyDown);
+  on(d, 'paste', function (e) {
+    if (!fe || popStack.indexOf(p) < 0 || ceEntry().m !== 'c') return;
+    if (e.target && e.target.tagName === 'INPUT') return;
+    var t = ''; try { t = (e.clipboardData || w.clipboardData).getData('text'); } catch (x) {}
+    if (t) { ceInsertText(t); e.preventDefault(); }
+  });
   each(['pointerdown', 'touchstart', 'mousedown'], function (n) { on(b, n, function (e) { e.stopPropagation(); }); });
-  tap(b, function () { if (!fnTarget) return; closeAllPops(); $('fnIn').value = fnTarget.fn || ''; $('fnE').innerHTML = ''; openPop($('pFn'), null, 'center'); setTimeout(function () { try { $('fnIn').focus(); } catch (e) {} }, 50); });
-  tap($('fnOk'), function () { fnSave(false); }); tap($('fnDel'), function () { fnSave(true); }); tap($('fnNo'), function () { closePop($('pFn')); });
-  on($('fnIn'), 'keydown', function (e) { if (e.key === 'Enter') { fnSave(false); e.preventDefault(); } });
-  $('pFn')._modal = true;
-  var h = function (e) { if (!$('fnB').contains(e.target) && !$('pFn').contains(e.target)) hideFn(); };
-  if (w.PointerEvent) d.addEventListener('pointerdown', h, true); else { d.addEventListener('touchstart', h, true); d.addEventListener('mousedown', h, true); }
+  tap(b, fnOpen);
+  p._modal = true;
+  var hh = function (e) { if (!$('fnB').contains(e.target) && !p.contains(e.target)) hideFn(); };
+  if (w.PointerEvent) d.addEventListener('pointerdown', hh, true); else { d.addEventListener('touchstart', hh, true); d.addEventListener('mousedown', hh, true); }
 }
 function selDelete() {
   if (!sel) return;
@@ -1833,6 +2184,7 @@ function initPinch() {
   function cancelDrag(force) {
     if (!drag) return true;
     var young = now() - (drag.t0 || 0) < 450;
+    if (!young && !force && drag.ptype === 'touch' && drag.k === 'pen' && live && live.pts.length <= 30) young = true;   /* tratto minuscolo col dito: e' un dito del gesto, non scrittura */
     if (drag.k === 'pan') { rmCls(stage, 'dragging'); }
     else if (!young && !force) return false;
     if (drag.k === 'se' && drag.items.length) { var objs = pg().objs; for (var i = drag.items.length - 1; i >= 0; i--) objs.splice(drag.items[i].i, 0, drag.items[i].o); }
@@ -1864,6 +2216,7 @@ function initPinch() {
   /* ---- gesto a tre dita: appoggia pollice, indice e medio = Annulla; con quattro dita = Ripeti ---- */
   var wt = {}, wN = 0, wTimer = null, wHide = null, wDone = false, wc0 = null, wPalm = 0;
   function wCnt() { var k, c = 0; for (k in wt) if (wt.hasOwnProperty(k)) c++; return c; }
+  wandCnt = wCnt;
   function wCent() {
     var k, c = 0, x = 0, y = 0;
     for (k in wt) if (wt.hasOwnProperty(k)) { x += wt[k].x; y += wt[k].y; c++; }
@@ -1887,7 +2240,8 @@ function initPinch() {
   }
   function wDown(id, x, y, big) {
     var k, tn = now(); for (k in wt) if (wt.hasOwnProperty(k) && tn - wt[k].t > 8000) delete wt[k];
-    if (wCnt() < 3) { wandBlock = false; wDone = false; }
+    if (wCnt() < 3 && !wandBlock) { wDone = false; }
+    if (wCnt() < 1) { wandBlock = false; wDone = false; }
     wt[id] = { x: x, y: y, t: tn }; wN = wCnt();
     if (big) wPalm = tn;
     if (wN >= 3 && tn - wPalm > 1500 && !(drag && drag.palm)) {
@@ -1899,7 +2253,7 @@ function initPinch() {
   function wUp(id) {
     if (!wt[id]) return; delete wt[id]; wN = wCnt();
     if (wN < 3) { clearTimeout(wTimer); wTimer = null; wDone = false; }
-    if (wN === 0) wandBlock = false;
+    if (wN === 0) { if (wandBlock) wandUntil = now() + 450; wandBlock = false; }   /* dopo il gesto, il tremolio delle dita che si staccano non scrive */
   }
   function wSync(e) {
     var seen = {}, i, t;
@@ -2316,7 +2670,7 @@ function buildHelp() {
   h += it('undo', 'Annulla con tre dita', 'appoggia insieme tre dita (pollice, indice e medio) sulla lavagna: annulla l\'ultima cosa. Con quattro dita ripete. Ogni appoggio vale un passo; compare un anello giallo.');
   h += it('area', 'Salva lavagna', 'trascina un riquadro sull\'area da salvare e conferma.');
   h += it('shapes', 'Forme', 'rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro), retta, semiretta (dall\'origine verso un punto), retta dei numeri reali, vettore e piano cartesiano (dall\'origine verso un angolo). Si cancellano anche solo in parte.');
-  h += it('axes', 'Funzione sul piano', 'accanto al piano compare il pulsante f(x) (riappare selezionando il piano): scrivi la formula, per esempio x^2-3, 2x+1 o sin(x), e il piano la disegna; una tacca vale 1. Sotto il campo ci sono i tasti rapidi per sin, cos, tan, radice, valore assoluto, ln, log, e^x e π. "Togli" la rimuove; si può annullare.');
+  h += it('axes', 'Funzioni sul piano', 'accanto al piano compare il pulsante f(x) (riappare selezionando il piano): puoi aggiungere più funzioni, ognuna col suo colore. Scrivile con la tastiera «calcolatrice» (la formula in una riga, come sul display) oppure in LaTeX (\\frac, \\sqrt, x^{2}…): puoi anche incollarle. Una tacca vale 1; gli angoli sono in radianti.');
   h += '</div><div class="col"><h2>In alto</h2>';
   h += it('gear', 'Impostazioni', 'colore dello sfondo, colore e spessore di quadretti o righe, pulisci o elimina la pagina.');
   h += it('extra', 'Extra', 'calcolatrice, calcolatrice scientifica, collega telefono.');
@@ -2371,8 +2725,10 @@ function initButtons() {
   tap($('bSet'), function () { togglePop($('pSet'), $('bSet'), 'below'); updSettings(); });
   tap($('bExtra'), function () { togglePop($('pExtra'), $('bExtra'), 'below'); });
   tap($('bShapes'), function () { togglePop($('pShapes'), $('bShapes'), 'above'); updShapes(); });
-  tap($('bHelp'), function () { closeAllPops(); $('hov').style.display = 'block'; });
-  on($('hov'), 'click', function (e) { if (e.target === $('hov')) $('hov').style.display = 'none'; });
+  var helpAt = 0;
+  tap($('bHelp'), function () { closeAllPops(); helpAt = now(); $('hov').style.display = 'block'; });
+  /* il click "emulato" dal tocco rapido arriva sull'overlay appena apparso: va ignorato */
+  on($('hov'), 'click', function (e) { if (e.target === $('hov') && now() - helpAt > 700) $('hov').style.display = 'none'; });
   tap($('bArea'), function () {
     if (P.tool === 'area') { cancelArea(); setTool(prevTool); return; }
     closeAllPops(); setTool('area'); toast('Trascina un riquadro sull\'area da salvare.', 2500);
@@ -3038,6 +3394,7 @@ function ntfySub(topic, onMsg, onOpen) {
   var stop = false, es = null, since = Math.floor(now() / 1000) - 5, seen = {}, lastRx = now(), tries = 0, opens = 0, rt = null, wd = null;
   function handle(m) {
     lastRx = now();
+    if (m && m.time && m.time - 3 > since) since = m.time - 3;
     if (!m || m.event !== 'message' || seen[m.id]) return; seen[m.id] = 1;
     var o = null; try { o = JSON.parse(m.message); } catch (e) { o = null; }
     if (o) onMsg(o, m);
@@ -3048,7 +3405,7 @@ function ntfySub(topic, onMsg, onOpen) {
     if (stop) return;
     clearTimeout(rt); rt = null;
     try { if (es) es.close(); } catch (e) {}
-    es = new w.EventSource(NTFY + topic + '/sse'); lastRx = now();
+    es = new w.EventSource(NTFY + topic + '/sse?since=' + since); lastRx = now();
     es.onopen = opened;
     es.onmessage = function (ev) { try { handle(JSON.parse(ev.data)); } catch (e) {} };
     es.addEventListener('keepalive', function () { lastRx = now(); }, false);
@@ -3131,33 +3488,36 @@ var Tel = (function () {
     return base + '#tel=' + room;
   }
   function connected() { return !!sid && (relay || (dc && dc.readyState === 'open')); }
+  function direct() { return !!(dc && dc.readyState === 'open'); }
   function reset() { try { if (dc) dc.close(); } catch (e) {} try { if (pc) pc.close(); } catch (e) {} pc = null; dc = null; relay = false; clearTimeout(okTimer); }
   function useRelay() {
     relay = true; ntfyPost(topic, { f: 'b', k: 'relay', sid: sid });
-    setSt('ok', 'Telefono collegato (via internet)');
+    setSt('ok', direct() ? 'Telefono collegato' : 'Telefono collegato (via internet)');
   }
   function onHello(o) {
-    if (sid === o.sid && connected()) { ntfyPost(topic, { f: 'b', k: relay ? 'relay' : 'ok', sid: sid }); return; }
-    if (sid === o.sid && pc) return;
-    reset(); sid = o.sid; setSt('wait', 'Collegamento in corso…');
-    if (!w.RTCPeerConnection || o.rtc === false || P.relay) { useRelay(); return; }
+    /* stesso telefono che richiede: si risponde sempre, anche se il collegamento diretto e' ancora in prova */
+    if (sid === o.sid && (relay || connected())) { ntfyPost(topic, { f: 'b', k: relay ? 'relay' : 'ok', sid: sid }); return; }
+    reset(); sid = o.sid;
+    /* il telefono e' quasi sempre su un'altra rete (dati mobili): si collega subito via internet,
+       e il collegamento diretto sulla rete locale viene provato in parallelo (se riesce, e' piu' veloce) */
+    useRelay();
+    if (!w.RTCPeerConnection || o.rtc === false || P.relay) return;
     try {
       pc = new w.RTCPeerConnection(RTC_CFG);
       dc = pc.createDataChannel('g', { ordered: true }); dc.binaryType = 'arraybuffer';
       dc.onopen = function () { clearTimeout(okTimer); setSt('ok', 'Telefono collegato'); try { dc.send(JSON.stringify({ k: 'hi' })); } catch (e) {} };
-      dc.onclose = function () { if (!relay) setSt('wait', 'Telefono scollegato: inquadra di nuovo il codice.'); };
+      dc.onclose = function () { if (relay && sid) setSt('ok', 'Telefono collegato (via internet)'); };
       dc.onmessage = dcReceiver(incoming);
       pc.createOffer().then(function (of) { return pc.setLocalDescription(of); }).then(function () {
         waitIce(pc, function () { ntfyPost(topic, { f: 'b', k: 'offer', sid: sid, sdp: trimSdp(pc.localDescription.sdp) }); });
-      })['catch'](function () { useRelay(); });
-      okTimer = setTimeout(function () { if (!dc || dc.readyState !== 'open') useRelay(); }, 15000);
-    } catch (e) { useRelay(); }
+      })['catch'](function () {});
+    } catch (e) {}
   }
   function onMsg(o, m) {
     if (o.f !== 't') return;
     if (o.k === 'hello') onHello(o);
     else if (o.sid !== sid) return;
-    else if (o.k === 'answer' && pc) { pc.setRemoteDescription({ type: 'answer', sdp: o.sdp })['catch'](function () { useRelay(); }); }
+    else if (o.k === 'answer' && pc) { pc.setRemoteDescription({ type: 'answer', sdp: o.sdp })['catch'](function () {}); }
     else if (o.k === 'file' && m.attachment && m.attachment.url) {
       ntfyGet(m.attachment.url, function (b) { if (b) incoming(b, o); else toast('Impossibile ricevere il file dal telefono.'); });
     }
@@ -3217,7 +3577,7 @@ var Tel = (function () {
     toast('Invio al telefono…', 1500);
     var meta = { name: name, type: blob.type };
     var done = function (ok) { toast(ok ? 'Inviato al telefono: ' + name : 'Invio non riuscito.'); };
-    if (!relay && dc && dc.readyState === 'open') dcSendBlob(dc, blob, meta, null, done);
+    if (direct()) dcSendBlob(dc, blob, meta, null, done);
     else ntfyUpload(topic, blob, name, { f: 'b', k: 'file', sid: sid, name: name, type: blob.type }, null, done);
   }
   function init() {
@@ -3248,7 +3608,7 @@ var Phone = (function () {
     };
   }
   function sendBlob(blob, meta, it, cb) {
-    if (!relay && dc && dc.readyState === 'open') dcSendBlob(dc, blob, meta, it.pr, cb);
+    if (dc && dc.readyState === 'open') dcSendBlob(dc, blob, meta, it.pr, cb);
     else { meta.f = 't'; meta.k = 'file'; meta.sid = sid; ntfyUpload(topic, blob, meta.name || 'file', meta, it.pr, cb); }
   }
   function pump() {
@@ -3330,15 +3690,14 @@ var Phone = (function () {
   function onMsg(o, m) {
     if (o.f !== 'b' || o.sid !== sid) return;
     if (o.k === 'offer' && !pc) {
-      clearInterval(helloT);
-      st('wait', 'Collegamento in corso…');
+      if (!linked) st('wait', 'Collegamento in corso…');
       try {
         pc = new w.RTCPeerConnection(RTC_CFG);
         pc.ondatachannel = function (e) {
           dc = e.channel; dc.binaryType = 'arraybuffer';
           dc.onopen = function () { setLinked('p2p'); };
           dc.onmessage = dcReceiver(fromBoard);
-          dc.onclose = function () { if (!relay) { linked = false; st('err', 'Scollegato. Inquadra di nuovo il codice.'); } };
+          dc.onclose = function () { if (!relay) { linked = false; st('err', 'Scollegato. Inquadra di nuovo il codice.'); } else st('ok', 'Collegato (via internet)'); };
           if (dc.readyState === 'open') setLinked('p2p');
         };
         pc.setRemoteDescription({ type: 'offer', sdp: o.sdp }).then(function () { return pc.createAnswer(); }).then(function (a) { return pc.setLocalDescription(a); }).then(function () {
@@ -3370,7 +3729,7 @@ var Phone = (function () {
     var sendHello = function () { ntfyPost(topic, { f: 't', k: 'hello', sid: sid, rtc: !!w.RTCPeerConnection }); };
     sub = ntfySub(topic, onMsg, function () { sendHello(); });
     var n = 0;
-    helloT = setInterval(function () { if (linked || pc) { clearInterval(helloT); return; } n++; sendHello(); if (n > 20) { clearInterval(helloT); st('err', 'La lavagna non risponde. Riapri «Collega telefono» e inquadra di nuovo.'); } }, 3000);
+    helloT = setInterval(function () { if (linked) { clearInterval(helloT); return; } n++; sendHello(); if (n > 30) { clearInterval(helloT); st('err', 'La lavagna non risponde. Riapri «Collega telefono» e inquadra di nuovo.'); } }, 3000);
     setTimeout(sendHello, 1500);
   }
   return { start: start };
