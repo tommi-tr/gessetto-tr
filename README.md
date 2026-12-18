@@ -21,7 +21,7 @@ Tutto si salva da solo nel browser in uso (pagine, impostazioni, lavagne salvate
 | In alto a sinistra | impostazioni, guida, extra (calcolatrice, scientifica, collega telefono) |
 | In alto a destra | nascondi pulsanti, schermo intero, orologio |
 
-Forme: rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro), retta (con tratteggi sfumati), semiretta (dall'origine verso un punto), retta dei numeri reali, vettore, piano cartesiano (dall'origine verso un angolo, tacche allineate ai quadretti, etichette *x* e *y* cancellabili). Accanto al piano compare il pulsante *f(x)*: scrivi la funzione (es. `x^2-3`, `cos(x)`, `2x+1`; funzioni: sin, cos, tan, asin, acos, atan, sqrt, abs, ln, log, exp, pi; angoli in radianti; tasti rapidi sotto il campo) e il piano la disegna; una tacca vale 1. Il pulsante riappare selezionando il piano con lo strumento di selezione, dove si può cambiare o togliere la funzione (annullabile).
+Forme: rettangolo, quadrato, parallelogramma, ellisse, circonferenza (dal centro), retta (con tratteggi sfumati), semiretta (dall'origine verso un punto), retta dei numeri reali, vettore, piano cartesiano (dall'origine verso un angolo, tacche allineate ai quadretti, etichette *x* e *y* cancellabili). Accanto al piano compare il pulsante *f(x)*: si possono aggiungere **più funzioni** sullo stesso piano, ognuna con il proprio colore (fino a 8). Ogni funzione si scrive con la **tastiera «calcolatrice»** (formula su una riga come sul display, con tasti per sin, cos, tan, √, frazione, x², xʸ, ln, log, eˣ…) oppure in **LaTeX** (`\frac{x^{2}}{2}`, `\sqrt{x}`, `\sin(x)`, `\cdot`…); passando da una scrittura all'altra la formula si converte, e si può **incollare** testo in entrambe (anche LaTeX dentro la calcolatrice). Angoli in radianti; una tacca vale 1. Il pulsante riappare selezionando il piano con lo strumento di selezione, dove si possono cambiare o togliere le funzioni (annullabile).
 
 Scorciatoie: Ctrl+Z / Ctrl+Y, Pag↑ / Pag↓, Esc, rotellina per scorrere, Ctrl+rotellina per lo zoom.
 
@@ -83,7 +83,7 @@ Usa sempre la stessa chiave (`gessetto.keystore`, da conservare e **non** carica
 
 Dalla lavagna si possono inviare al telefono le lavagne salvate, come **immagine PNG** o **PDF**.
 
-Come funziona: i due dispositivi si «presentano» con brevi messaggi su [ntfy.sh](https://ntfy.sh) (serve internet), poi i file viaggiano **direttamente sulla rete locale** con WebRTC. Se la rete della scuola blocca il collegamento diretto (es. isolamento dei client sul wifi), dopo circa 15 secondi i file passano come allegati temporanei di ntfy.sh, su un canale con nome casuale.
+Come funziona: i due dispositivi si «presentano» con brevi messaggi su [ntfy.sh](https://ntfy.sh) (serve internet), il collegamento è **immediato via internet** (i file passano come allegati temporanei di ntfy.sh, su un canale con nome casuale), quindi il telefono può stare su una rete diversa da quella della lavagna (dati mobili compresi). In parallelo si prova il collegamento diretto sulla rete locale con WebRTC: se riesce, i file viaggiano lì (più veloce).
 
 ## Requisiti tecnici rispettati
 
